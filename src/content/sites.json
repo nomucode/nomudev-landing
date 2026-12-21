@@ -1,0 +1,93 @@
+[
+  {
+    "id": "ribarock",
+    "name": "Ribarock",
+    "url": "https://www.ribarock.com/",
+    "cover": "../assets/sites/ribarock.jpg",
+    "stack": ["Next.js", "React"],
+    "order": 10,
+    "kind": { "en": "Cultural association", "es": "Asociación cultural" },
+    "summary": {
+      "en": "Site for the Riba-roja de Túria rock association I'm on the board of: festivals, events agenda, news, merch and free member sign-up.",
+      "es": "Web de la asociación de rock de Riba-roja de Túria de cuya junta formo parte: festivales, agenda, noticias, merch y alta gratuita de socios."
+    }
+  },
+  {
+    "id": "eventos-skuby",
+    "name": "Eventos Skuby",
+    "url": "https://eventos-skuby.vercel.app/",
+    "cover": "../assets/sites/eventos-skuby.jpg",
+    "stack": ["Next.js", "React", "Vercel"],
+    "order": 20,
+    "kind": { "en": "Event production", "es": "Producción de eventos" },
+    "summary": {
+      "en": "Bilingual site for a sound, lighting and DJ rental company, presenting its three business lines with a quote-request flow.",
+      "es": "Web bilingüe para una empresa de sonido, iluminación y alquiler de DJ que presenta sus tres líneas de negocio con petición de presupuesto."
+    }
+  },
+  {
+    "id": "triz-jordan",
+    "name": "Triz Jordán",
+    "url": "https://www.trizjordan.com/",
+    "cover": "../assets/sites/triz-jordan.jpg",
+    "stack": ["Next.js", "React"],
+    "order": 30,
+    "kind": { "en": "Artist portfolio", "es": "Portfolio de artista" },
+    "summary": {
+      "en": "Gallery-style portfolio for a contemporary painter from Valencia, organised by series, with a downloadable dossier.",
+      "es": "Portfolio de estilo galería para una pintora contemporánea de Valencia, organizado por series y con dossier descargable."
+    }
+  },
+  {
+    "id": "quintaesencia",
+    "name": "Consultoría Quintaesencia",
+    "url": "https://www.consultoriaquintaesencia.com/",
+    "cover": "../assets/sites/quintaesencia.jpg",
+    "stack": ["Next.js", "React"],
+    "order": 40,
+    "kind": { "en": "Consultancy", "es": "Consultoría" },
+    "summary": {
+      "en": "Brand site for a consultancy in Valencia, with services, blog and online booking, and an animated hero.",
+      "es": "Web de marca para una consultoría de Valencia, con servicios, blog y reserva online, y un hero animado."
+    }
+  },
+  {
+    "id": "infinityapps-odoo",
+    "name": "InfinityApps · Odoo",
+    "url": "https://odoo.infinityapps.es/",
+    "cover": "../assets/sites/infinityapps-odoo.jpg",
+    "stack": ["Next.js", "React"],
+    "order": 50,
+    "kind": { "en": "Landing page", "es": "Landing page" },
+    "summary": {
+      "en": "Conversion-focused landing for an Odoo ERP consultancy, built around a free-diagnosis call to action.",
+      "es": "Landing orientada a conversión para una consultora de Odoo ERP, construida en torno a un diagnóstico gratuito."
+    }
+  },
+  {
+    "id": "eco-one",
+    "name": "ECO-ONE",
+    "url": "https://eco-one.es/",
+    "cover": "../assets/sites/eco-one.jpg",
+    "stack": ["WordPress", "Elementor"],
+    "order": 60,
+    "kind": { "en": "Corporate site", "es": "Web corporativa" },
+    "summary": {
+      "en": "Corporate site for a platform that helps hotels become more sustainable: solutions, impact figures and client logos.",
+      "es": "Web corporativa de una plataforma que ayuda a los hoteles a ser más sostenibles: soluciones, cifras de impacto y clientes."
+    }
+  },
+  {
+    "id": "amev",
+    "name": "AMEV",
+    "url": "https://amevasociacion.es/",
+    "cover": "../assets/sites/amev.jpg",
+    "stack": ["WordPress", "Elementor"],
+    "order": 70,
+    "kind": { "en": "Non-profit", "es": "Asociación sin ánimo de lucro" },
+    "summary": {
+      "en": "Site for Valencia's association of emerging musicians: who they are, their work, members and projects.",
+      "es": "Web de la asociación de músicos emergentes de Valencia: quiénes son, su labor, sus asociados y sus proyectos."
+    }
+  }
+]

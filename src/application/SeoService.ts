@@ -34,7 +34,6 @@ export class SeoService {
       sameAs: [LINKEDIN_URL],
       knowsAbout: PROFILE.knowsAbout,
       knowsLanguage: ['es', 'en', 'ca'],
-      hasCredential: { '@type': 'EducationalOccupationalCredential', name: PROFILE.certification },
     };
   }
 

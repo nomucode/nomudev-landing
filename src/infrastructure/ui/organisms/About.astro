@@ -7,7 +7,6 @@ import SectionHeader from '../molecules/SectionHeader.astro';
 import BentoCell from '../molecules/BentoCell.astro';
 import StatBlock from '../molecules/StatBlock.astro';
 import Button from '../atoms/Button.astro';
-import Badge from '../atoms/Badge.astro';
 import StatusDot from '../atoms/StatusDot.astro';
 
 const lang = getLang(Astro.currentLocale);
@@ -81,7 +80,6 @@ const waveform = [30, 55, 80, 45, 95, 60, 35, 70, 100, 50, 25, 65, 85, 40, 75, 5
       <BentoCell class="border-primary/40 bg-primary/5 p-6" style="--reveal-i: 1">
         <p class="relative font-mono text-eyebrow uppercase text-primary">{t.labels.offStage}</p>
         <h3 class="relative mt-3 text-h3 font-semibold">{t.offStage.role}</h3>
-        <Badge tone="primary" class="relative mt-3">{PROFILE.certification}</Badge>
         <p class="relative mt-4 text-sm text-fg-muted italic">“{t.offStage.quote}”</p>
         <!-- Onda de audio: guiño a la faceta de técnico de sonido -->
         <div class="relative mt-5 flex h-8 items-center gap-[3px]" aria-hidden="true">

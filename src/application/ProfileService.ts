@@ -30,8 +30,6 @@ export const PROFILE = {
   jobTitle: { es: 'Ingeniero de software full-stack y CTO', en: 'Full-stack software engineer and CTO' } satisfies Record<Lang, string>,
   stack: ['Next.js', 'React', 'TypeScript', 'Spring Boot', 'Python', 'Google Cloud', 'Docker', 'CI/CD', 'Vertex AI'],
   knowsAbout: ['Domain-Driven Design', 'Hexagonal architecture', 'Next.js', 'Spring Boot', 'Python', 'Google Cloud', 'ERP development', 'Legacy migration'],
-  // [[PENDIENTE]]: nivel de la certificación Dante (Level 1, 2 o 3) y año
-  certification: 'Dante Certified',
   proof: ['-50%', '<50ms'],
   timeline: [
     { year: '2025', company: 'UNNE' },
