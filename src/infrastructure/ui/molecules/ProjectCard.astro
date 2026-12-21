@@ -1,0 +1,66 @@
+---
+// Card de proyecto: portada, tipo, empresa · año, título, resumen, stack. Toda la card enlaza al caso de estudio.
+import type { ImageMetadata } from 'astro';
+import type { Project } from '../../../domain/models';
+import Badge from '../atoms/Badge.astro';
+import ProjectCover from './ProjectCover.astro';
+import { getLang, useTranslations } from '../../../i18n';
+
+interface Props {
+  project: Project;
+  cover?: ImageMetadata;
+  headingLevel?: 2 | 3;
+  revealIndex?: number;
+  class?: string;
+}
+
+const { project, cover, headingLevel = 3, revealIndex = 0, class: className } = Astro.props;
+const t = useTranslations(getLang(Astro.currentLocale));
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<article
+  class={['bento-cell group flex flex-col', className].filter(Boolean).join(' ')}
+  style={`--cat: ${project.color}; --reveal-i: ${revealIndex}`}
+  data-reveal
+>
+  <!-- Línea de acento superior en el color del tipo -->
+  <div class="absolute inset-x-0 top-0 z-10 h-px bg-linear-to-r from-transparent via-(--cat) to-transparent opacity-0 transition-opacity duration-(--duration-base) group-hover:opacity-100"></div>
+
+  <ProjectCover project={project} cover={cover} class="aspect-16/10" />
+
+  <div class="relative flex flex-1 flex-col p-6 sm:p-8">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <span class="inline-flex items-center gap-2 font-mono text-eyebrow uppercase text-(--cat)">
+        <span class="size-1.5 rounded-full bg-(--cat)" aria-hidden="true"></span>
+        {t.projectTypes[project.type]}
+      </span>
+      <span class="font-mono text-eyebrow uppercase text-fg-subtle">{project.company} · {project.year}</span>
+      {project.draft && <Badge tone="primary">{t.work.draft}</Badge>}
+    </div>
+
+    <Heading class="mt-4 text-h3 font-semibold">
+      <!-- El enlace cubre toda la card (pseudo-elemento) -->
+      <a href={project.href} class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+        {project.title}
+      </a>
+    </Heading>
+    <p class="mt-3 text-fg-muted">{project.summary}</p>
+
+    <ul class="mt-6 flex flex-wrap gap-2" aria-label={t.caseStudy.stack}>
+      {project.stack.slice(0, 4).map((tech) => <li><Badge>{tech}</Badge></li>)}
+    </ul>
+
+    <p class="mt-auto pt-6 text-sm font-medium text-fg transition-colors group-hover:text-(--cat)">
+      {t.work.readCase} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+    </p>
+  </div>
+</article>
+
+<style>
+  /* Foco visible en toda la card cuando el enlace recibe foco por teclado */
+  article:has(a:focus-visible) {
+    outline: 2px solid var(--color-line-focus);
+    outline-offset: 3px;
+  }
+</style>

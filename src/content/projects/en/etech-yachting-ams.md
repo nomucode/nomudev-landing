@@ -1,8 +1,7 @@
 ---
 title: Re-architecting a superyacht Alarm Monitoring System
-slug: etech-yachting-ams
 lang: en
-type: webapp
+type: architecture
 summary: Re-architected a monolithic yacht alarm system with DDD and hexagonal architecture. New vessels in 3 days instead of 2 weeks.
 company: E-Tech Yachting
 companyUrl: https://www.etechyachting.com/

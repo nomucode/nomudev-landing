@@ -1,69 +1,20 @@
 // src/application/SeoService.ts
-// Datos estructurados (schema.org JSON-LD) para SEO local y AEO.
-import type { ProjectCategoryInfo } from '../domain/models';
-import type { Lang, ServicePageContent } from '../i18n';
-import { LOCALE_META, useTranslations } from '../i18n';
-import { LINKEDIN_URL, PROFILE, SITE } from './ProfileService';
+// Datos estructurados (schema.org JSON-LD): perfil profesional y casos de estudio.
+import type { Project } from '../domain/models';
+import type { Lang } from '../i18n';
+import { LOCALE_META, localizePath, useTranslations } from '../i18n';
+import { CONTACT, PROFILE, SITE } from './ProfileService';
 
 type JsonLd = Record<string, unknown>;
 
+const absolute = (path: string) => new URL(path, SITE.url).href;
+
 const ids = {
   person: `${SITE.url}/#person`,
-  business: `${SITE.url}/#business`,
   website: `${SITE.url}/#website`,
 };
 
-const absolute = (path: string) => new URL(path, SITE.url).href;
-
-const areaServed = [
-  { '@type': 'City', name: 'Valencia' },
-  { '@type': 'AdministrativeArea', name: SITE.region },
-  { '@type': 'Country', name: 'España' },
-];
-
 export class SeoService {
-  static person(lang: Lang, imageUrl: string): JsonLd {
-    return {
-      '@type': 'Person',
-      '@id': ids.person,
-      name: PROFILE.name,
-      jobTitle: PROFILE.jobTitle[lang],
-      url: absolute(lang === 'es' ? '/' : '/en/'),
-      image: imageUrl,
-      address: { '@type': 'PostalAddress', addressLocality: SITE.locality, addressRegion: SITE.region, addressCountry: SITE.country },
-      sameAs: [LINKEDIN_URL],
-      knowsAbout: PROFILE.knowsAbout,
-      knowsLanguage: ['es', 'en', 'ca'],
-    };
-  }
-
-  static business(lang: Lang, categories: ProjectCategoryInfo[], imageUrl: string, logoUrl: string): JsonLd {
-    const t = useTranslations(lang);
-    return {
-      '@type': 'ProfessionalService',
-      '@id': ids.business,
-      name: SITE.brand,
-      url: absolute('/'),
-      description: t.meta.homeDescription,
-      image: imageUrl,
-      logo: logoUrl,
-      founder: { '@id': ids.person },
-      address: { '@type': 'PostalAddress', addressLocality: SITE.locality, addressRegion: SITE.region, addressCountry: SITE.country },
-      geo: { '@type': 'GeoCoordinates', ...SITE.geo },
-      areaServed,
-      sameAs: [LINKEDIN_URL],
-      knowsLanguage: ['es', 'en'],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: t.services.title,
-        itemListElement: categories.map((category) => ({
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: category.label, url: absolute(category.href) },
-        })),
-      },
-    };
-  }
-
   static website(lang: Lang): JsonLd {
     return {
       '@type': 'WebSite',
@@ -71,32 +22,49 @@ export class SeoService {
       url: absolute('/'),
       name: SITE.brand,
       inLanguage: LOCALE_META[lang].htmlLang,
-      publisher: { '@id': ids.business },
+      publisher: { '@id': ids.person },
     };
   }
 
-  static faq(items: { q: string; a: string }[]): JsonLd {
+  static person(lang: Lang): JsonLd {
+    const t = useTranslations(lang);
     return {
-      '@type': 'FAQPage',
-      mainEntity: items.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: { '@type': 'Answer', text: item.a },
-      })),
+      '@type': 'Person',
+      '@id': ids.person,
+      name: PROFILE.name,
+      jobTitle: t.profile.jobTitle,
+      description: t.meta.homeDescription,
+      url: absolute(localizePath('/', lang)),
+      address: { '@type': 'PostalAddress', addressLocality: PROFILE.locality, addressCountry: PROFILE.country },
+      sameAs: [CONTACT.linkedin, CONTACT.github],
+      knowsAbout: PROFILE.knowsAbout,
+      knowsLanguage: PROFILE.languages,
+      alumniOf: { '@type': 'EducationalOrganization', name: PROFILE.alumniOf },
     };
   }
 
-  static service(lang: Lang, category: ProjectCategoryInfo, content: ServicePageContent): JsonLd {
+  // La home es la página de perfil de Noel
+  static profilePage(lang: Lang): JsonLd {
     return {
-      '@type': 'Service',
-      '@id': `${absolute(category.href)}#service`,
-      name: content.h1,
-      serviceType: category.label,
-      description: content.answer,
-      url: absolute(category.href),
+      '@type': 'ProfilePage',
+      url: absolute(localizePath('/', lang)),
       inLanguage: LOCALE_META[lang].htmlLang,
-      provider: { '@id': ids.business },
-      areaServed,
+      isPartOf: { '@id': ids.website },
+      mainEntity: { '@id': ids.person },
+    };
+  }
+
+  static caseStudy(lang: Lang, project: Project): JsonLd {
+    return {
+      '@type': 'CreativeWork',
+      '@id': `${absolute(project.href)}#work`,
+      name: project.title,
+      description: project.summary,
+      url: absolute(project.href),
+      inLanguage: LOCALE_META[lang].htmlLang,
+      dateCreated: String(project.year),
+      keywords: project.stack.join(', '),
+      creator: { '@id': ids.person },
     };
   }
 

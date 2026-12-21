@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import logo from '../../../assets/brand/nomudev-mark.png';
 import Button from '../atoms/Button.astro';
-import { LINKEDIN_URL } from '../../../application/ProfileService';
 import { getLang, localizePath, useTranslations, type Lang } from '../../../i18n';
 
 interface Props {
@@ -13,13 +12,13 @@ const { alternates } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const home = localizePath('/', lang);
-const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const otherLang: Lang = lang === 'en' ? 'es' : 'en';
 
 const links = [
-  { href: `${home}#services`, label: t.nav.services },
   { href: `${home}#work`, label: t.nav.work },
+  { href: `${home}#websites`, label: t.nav.websites },
+  { href: `${home}#skills`, label: t.nav.skills },
   { href: `${home}#about`, label: t.nav.about },
-  { href: `${home}#faq`, label: t.nav.faq },
 ];
 ---
 
@@ -49,11 +48,7 @@ const links = [
       >
         {otherLang}
       </a>
-      <Button href={LINKEDIN_URL} external variant="secondary" size="sm">
-        <span class="hidden sm:inline">{t.nav.linkedin}</span>
-        <span class="sm:hidden">{t.nav.linkedinShort}</span>
-        <span aria-hidden="true" class="text-fg-subtle transition-colors group-hover/btn:text-primary">↗</span>
-      </Button>
+      <Button href={`${home}#contact`} variant="secondary" size="sm">{t.nav.contact}</Button>
     </div>
   </nav>
 </header>

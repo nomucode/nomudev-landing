@@ -1,0 +1,38 @@
+---
+// Stack agrupado por capa del producto. Sin barras ni porcentajes de nivel.
+import { Cloud, Database, LayoutTemplate, Server, Workflow } from 'lucide-astro';
+import { SKILLS } from '../../../application/ProfileService';
+import SectionHeader from '../molecules/SectionHeader.astro';
+import BentoCell from '../molecules/BentoCell.astro';
+import { getLang, useTranslations } from '../../../i18n';
+
+const t = useTranslations(getLang(Astro.currentLocale)).skills;
+const icons = { frontend: LayoutTemplate, backend: Server, cloud: Cloud, data: Database, practices: Workflow };
+---
+
+<section id="skills" class="section-y scroll-mt-16">
+  <div class="container-page">
+    <SectionHeader index="03" eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+      {SKILLS.map((group, i) => {
+        const Icon = icons[group.id];
+        return (
+          <BentoCell class={`p-6 ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}`} style={`--reveal-i: ${i % 3}`}>
+            <div class="relative flex items-center gap-3">
+              <span class="flex size-9 items-center justify-center rounded-md border border-line bg-raised text-primary">
+                <Icon class="size-[18px]" stroke-width={1.5} />
+              </span>
+              <h3 class="text-ui font-semibold text-fg">{t.groups[group.id]}</h3>
+            </div>
+            <ul class="relative mt-5 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class="rounded-sm border border-line bg-raised px-2.5 py-1.5 font-mono text-xs text-fg-body">{item}</li>
+              ))}
+            </ul>
+          </BentoCell>
+        );
+      })}
+    </div>
+  </div>
+</section>

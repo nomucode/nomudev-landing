@@ -1,0 +1,45 @@
+---
+// /work/: todos los casos de estudio
+import Layout from '../../../layouts/Layout.astro';
+import SectionHeader from '../molecules/SectionHeader.astro';
+import ProjectCard from '../molecules/ProjectCard.astro';
+import { ProjectService } from '../../../application/ProjectService';
+import { SeoService } from '../../../application/SeoService';
+import { getLang, localizePath, useTranslations } from '../../../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const entries = await ProjectService.getEntries(lang);
+const path = localizePath('/work/', lang);
+
+const jsonLd = SeoService.graph([
+  SeoService.website(lang),
+  SeoService.breadcrumb([
+    { name: t.caseStudy.home, path: localizePath('/', lang) },
+    { name: t.caseStudy.work, path },
+  ]),
+]);
+---
+
+<Layout title={t.meta.workTitle} description={t.meta.workDescription} alternates={{ en: '/work/', es: '/es/work/' }} jsonLd={jsonLd}>
+  <main class="section-y relative isolate">
+    <div class="bg-dots pointer-events-none absolute inset-x-0 top-0 -z-10 h-96" aria-hidden="true"></div>
+    <div class="container-page">
+      <SectionHeader eyebrow={t.workPage.eyebrow} title={t.workPage.title} lead={t.workPage.lead} level={1} />
+
+      {entries.length > 0 ? (
+        <div class="grid gap-4 md:grid-cols-2">
+          {entries.map((entry, i) => (
+            <ProjectCard project={ProjectService.toProject(entry)} cover={entry.data.cover} headingLevel={2} revealIndex={i % 2} />
+          ))}
+        </div>
+      ) : (
+        <p class="rounded-xl border border-dashed border-line p-10 text-center text-fg-muted">{t.work.empty}</p>
+      )}
+
+      <a href={`${localizePath('/', lang)}#websites`} class="mt-10 inline-flex text-sm font-medium text-fg transition-colors hover:text-primary">
+        {t.workPage.websitesCta} <span aria-hidden="true" class="ml-1">→</span>
+      </a>
+    </div>
+  </main>
+</Layout>

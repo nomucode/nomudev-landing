@@ -1,0 +1,29 @@
+---
+// Webs diseñadas y desarrolladas (colección `sites`): card con captura y enlace externo.
+import { ProjectService } from '../../../application/ProjectService';
+import SectionHeader from '../molecules/SectionHeader.astro';
+import SiteCard from '../molecules/SiteCard.astro';
+import { getLang, useTranslations } from '../../../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang).websites;
+const sites = await ProjectService.getSites(lang);
+---
+
+<section id="websites" class="section-y scroll-mt-16">
+  <div class="container-page">
+    <SectionHeader index="02" eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+
+    <!-- 6 columnas en escritorio: las 4 primeras webs ocupan media fila y el resto, un tercio -->
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+      {sites.map(({ site, cover }, i) => (
+        <SiteCard
+          site={site}
+          cover={cover}
+          revealIndex={i % 3}
+          class={`${i < 4 ? 'lg:col-span-3' : 'lg:col-span-2'} ${i === sites.length - 1 && sites.length % 2 === 1 ? 'md:col-span-2 lg:col-span-2' : ''}`}
+        />
+      ))}
+    </div>
+  </div>
+</section>

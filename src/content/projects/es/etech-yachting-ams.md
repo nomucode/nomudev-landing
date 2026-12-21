@@ -1,8 +1,7 @@
 ---
 title: Rediseño de la arquitectura de un sistema de alarmas para superyates
-slug: etech-yachting-ams
 lang: es
-type: webapp
+type: architecture
 summary: Rediseñé con DDD y arquitectura hexagonal un sistema de alarmas monolítico. Cada yate nuevo, en 3 días en lugar de 2 semanas.
 company: E-Tech Yachting
 companyUrl: https://www.etechyachting.com/

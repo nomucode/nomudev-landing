@@ -1,0 +1,225 @@
+---
+// Caso de estudio: breadcrumb → título y resumen → portada → ficha y métricas → cuerpo Markdown → navegación
+import { render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import Badge from '../atoms/Badge.astro';
+import Button from '../atoms/Button.astro';
+import ProjectCover from '../molecules/ProjectCover.astro';
+import StatBlock from '../molecules/StatBlock.astro';
+import { ProjectService, type ProjectEntry } from '../../../application/ProjectService';
+import { SeoService } from '../../../application/SeoService';
+import { getLang, localizePath, useTranslations } from '../../../i18n';
+
+interface Props {
+  entry: ProjectEntry;
+}
+
+const { entry } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const project = ProjectService.toProject(entry);
+const next = await ProjectService.getNext(lang, project.slug);
+const { Content } = await render(entry);
+
+const home = localizePath('/', lang);
+const work = localizePath('/work/', lang);
+const crumbs = [
+  { name: t.caseStudy.home, path: home },
+  { name: t.caseStudy.work, path: work },
+  { name: project.title, path: project.href },
+];
+
+const jsonLd = SeoService.graph([SeoService.website(lang), SeoService.caseStudy(lang, project), SeoService.breadcrumb(crumbs)]);
+
+const facts = [
+  { label: t.caseStudy.role, value: project.role },
+  { label: t.caseStudy.company, value: project.company, href: project.companyUrl },
+  { label: t.caseStudy.year, value: String(project.year) },
+  ...(project.engagement ? [{ label: t.caseStudy.engagement, value: project.engagement }] : []),
+];
+---
+
+<Layout
+  title={t.meta.caseTitle(project.title)}
+  description={project.summary}
+  alternates={{ en: `/work/${project.slug}/`, es: `/es/work/${project.slug}/` }}
+  jsonLd={jsonLd}
+  noindex={project.draft}
+  ogType="article"
+>
+  <main class="relative isolate" style={`--cat: ${project.color}`}>
+    <div class="bg-dots pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem]" aria-hidden="true"></div>
+
+    <article class="container-page pt-10 pb-(--spacing-section) sm:pt-14">
+      <!-- Breadcrumb -->
+      <nav aria-label={t.a11y.breadcrumb}>
+        <ol class="flex flex-wrap items-center gap-2 font-mono text-xs text-fg-subtle">
+          <li><a href={home} class="transition-colors hover:text-fg">{t.caseStudy.home}</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href={work} class="transition-colors hover:text-fg">{t.caseStudy.work}</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-fg-muted">{project.title}</li>
+        </ol>
+      </nav>
+
+      {project.draft && (
+        <p class="mt-6 rounded-md border border-primary/30 bg-primary/10 px-4 py-2 text-sm text-primary">{t.caseStudy.draftNotice}</p>
+      )}
+
+      <!-- Cabecera -->
+      <header class="mt-10 max-w-3xl">
+        <p class="inline-flex items-center gap-2 font-mono text-eyebrow uppercase text-(--cat)">
+          <span class="size-1.5 rounded-full bg-(--cat)" aria-hidden="true"></span>
+          {t.projectTypes[project.type]} · {project.year}
+        </p>
+        <h1 class="mt-4 text-display font-bold">{project.title}</h1>
+        <p class="mt-6 text-lead text-fg-muted">{project.summary}</p>
+      </header>
+
+      <!-- Portada -->
+      <div class="mt-12 overflow-hidden rounded-xl border border-line">
+        <ProjectCover project={project} cover={entry.data.cover} size="hero" class="aspect-16/10 border-b-0 sm:aspect-21/9" />
+      </div>
+
+      <div class="mt-12 grid gap-12 lg:grid-cols-12">
+        <!-- Ficha -->
+        <aside class="lg:order-last lg:col-span-4">
+          <div class="space-y-8 lg:sticky lg:top-24">
+            <dl class="grid gap-5 rounded-xl border border-line bg-surface p-6">
+              {facts.map((fact) => (
+                <div>
+                  <dt class="font-mono text-eyebrow uppercase text-fg-subtle">{fact.label}</dt>
+                  <dd class="mt-1 text-fg">
+                    {fact.href ? (
+                      <a href={fact.href} target="_blank" rel="noopener noreferrer" class="underline-offset-4 transition-colors hover:text-primary hover:underline">
+                        {fact.value} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : fact.value}
+                  </dd>
+                </div>
+              ))}
+              <div>
+                <dt class="font-mono text-eyebrow uppercase text-fg-subtle">{t.caseStudy.stack}</dt>
+                <dd class="mt-2">
+                  <ul class="flex flex-wrap gap-2">{project.stack.map((tech) => <li><Badge>{tech}</Badge></li>)}</ul>
+                </dd>
+              </div>
+            </dl>
+
+            {project.metrics.length > 0 && (
+              <div class="rounded-xl border border-line bg-surface p-6">
+                <p class="font-mono text-eyebrow uppercase text-fg-subtle">{t.caseStudy.results}</p>
+                <dl class="mt-5 grid gap-6">
+                  {project.metrics.map((metric) => <StatBlock value={metric.value} label={metric.label} tone="category" />)}
+                </dl>
+              </div>
+            )}
+          </div>
+        </aside>
+
+        <!-- Cuerpo -->
+        <div class="lg:col-span-8">
+          {project.highlights.length > 0 && (
+            <section class="mb-12 rounded-xl border border-line bg-surface p-6 sm:p-8" aria-labelledby="highlights-title">
+              <h2 id="highlights-title" class="font-mono text-eyebrow uppercase text-fg-subtle">{t.caseStudy.highlights}</h2>
+              <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+                {project.highlights.map((item) => (
+                  <li class="flex gap-3 text-fg-body">
+                    <span class="mt-2 size-1.5 shrink-0 rounded-full bg-(--cat)" aria-hidden="true"></span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <div class="case-body">
+            <Content />
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegación y cierre -->
+      <div class="mt-20 grid gap-4 md:grid-cols-2">
+        {next ? (
+          <a href={next.href} class="group rounded-xl border border-line bg-surface p-6 transition-colors hover:border-line-strong sm:p-8">
+            <p class="font-mono text-eyebrow uppercase text-fg-subtle">{t.caseStudy.next} →</p>
+            <p class="mt-3 text-h3 font-semibold text-fg transition-colors group-hover:text-primary">{next.title}</p>
+            <p class="mt-2 text-sm text-fg-muted">{next.summary}</p>
+          </a>
+        ) : (
+          <a href={work} class="group flex items-center rounded-xl border border-line bg-surface p-6 transition-colors hover:border-line-strong sm:p-8">
+            <p class="text-h3 font-semibold text-fg transition-colors group-hover:text-primary">← {t.caseStudy.back}</p>
+          </a>
+        )}
+        <div class="rounded-xl border border-line bg-surface p-6 sm:p-8">
+          <p class="text-h3 font-semibold text-fg">{t.caseStudy.ctaTitle}</p>
+          <p class="mt-2 text-fg-muted">{t.caseStudy.ctaBody}</p>
+          <Button href={`${home}#contact`} class="mt-6">{t.caseStudy.ctaButton} <span aria-hidden="true">→</span></Button>
+        </div>
+      </div>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  /* Tipografía del cuerpo Markdown (sin @tailwindcss/typography) */
+  .case-body {
+    max-width: 65ch;
+    color: var(--color-fg-body);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .case-body :global(h2) {
+    margin-top: 3rem;
+    color: var(--color-fg);
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: var(--text-title--line-height);
+    letter-spacing: var(--text-title--letter-spacing);
+  }
+
+  .case-body :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .case-body :global(p),
+  .case-body :global(ul) {
+    margin-top: 1.25rem;
+  }
+
+  .case-body :global(ul) {
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .case-body :global(li::marker) {
+    color: var(--cat);
+  }
+
+  .case-body :global(strong) {
+    color: var(--color-fg);
+    font-weight: 600;
+  }
+
+  .case-body :global(a) {
+    color: var(--color-primary);
+    text-underline-offset: 4px;
+  }
+
+  .case-body :global(a:hover) {
+    text-decoration: underline;
+  }
+
+  .case-body :global(code) {
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-raised);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+</style>

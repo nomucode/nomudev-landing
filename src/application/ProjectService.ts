@@ -1,46 +1,100 @@
 // src/application/ProjectService.ts
-// Datos estructurales de servicios y proyectos; el copy localizado vive en src/i18n.
-import type { Project, ProjectCategory, ProjectCategoryInfo } from '../domain/models';
-import { localizePath, useTranslations, type Lang } from '../i18n';
+// Lee las colecciones `projects` y `sites` y las devuelve localizadas para la UI.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Project, ProjectType, Site } from '../domain/models';
+import { localizePath, type Lang } from '../i18n';
 
-const CATEGORIES: Pick<ProjectCategoryInfo, 'id' | 'icon' | 'color'>[] = [
-  { id: 'landing', icon: 'globe', color: 'var(--color-cat-landing)' },
-  { id: 'webapp', icon: 'app-window', color: 'var(--color-cat-webapp)' },
-  { id: 'desktop', icon: 'monitor', color: 'var(--color-cat-desktop)' },
-  { id: 'erp', icon: 'layers', color: 'var(--color-cat-erp)' },
-];
+// Color de cada tipo de proyecto (tokens de categoría de theme.css)
+const TYPE_COLOR: Record<ProjectType, string> = {
+  architecture: 'var(--color-cat-desktop)',
+  cloud: 'var(--color-cat-erp)',
+  webapp: 'var(--color-cat-webapp)',
+  ai: 'var(--color-cat-desktop)',
+  backend: 'var(--color-cat-landing)',
+  erp: 'var(--color-cat-erp)',
+  landing: 'var(--color-cat-landing)',
+  desktop: 'var(--color-cat-desktop)',
+};
 
-const PROJECTS: { id: keyof ReturnType<typeof useTranslations>['projects']; category: ProjectCategory; statValue: string }[] = [
-  { id: 'music-erp', category: 'erp', statValue: '50%' },
-  { id: 'ai-bi', category: 'webapp', statValue: '<50ms' },
-  { id: 'algo-matching', category: 'webapp', statValue: '3x' },
-  { id: 'musicadders', category: 'webapp', statValue: 'Instant' },
-];
+// Los borradores (draft: true) solo se ven en desarrollo o con SHOW_DRAFTS=1 (revisión del build)
+const SHOW_DRAFTS = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
+
+export type ProjectEntry = CollectionEntry<'projects'>;
+
+// 'en/etech-yachting-ams' → 'etech-yachting-ams'
+const slugOf = (entry: ProjectEntry) => entry.id.split('/').pop()!;
+
+const toProject = (entry: ProjectEntry): Project => {
+  const d = entry.data;
+  const slug = slugOf(entry);
+  return {
+    slug,
+    title: d.title,
+    type: d.type,
+    color: TYPE_COLOR[d.type],
+    summary: d.summary,
+    company: d.company,
+    companyUrl: d.companyUrl,
+    engagement: d.engagement,
+    year: d.year,
+    role: d.role,
+    stack: d.stack,
+    highlights: d.highlights,
+    metrics: d.metrics,
+    featured: d.featured,
+    draft: d.draft,
+    href: localizePath(`/work/${slug}/`, d.lang),
+  };
+};
 
 export class ProjectService {
-  // Servicios y categorías del portafolio, en orden de aparición
-  static getCategories(lang: Lang): ProjectCategoryInfo[] {
-    const t = useTranslations(lang).services.items;
-    return CATEGORIES.map((category) => ({ ...category, ...t[category.id], href: localizePath(`/${t[category.id].slug}/`, lang) }));
+  // Entradas de un idioma, de la más reciente/relevante a la menos (order, luego año)
+  static async getEntries(lang: Lang): Promise<ProjectEntry[]> {
+    const entries = await getCollection('projects', ({ data }) => data.lang === lang && (SHOW_DRAFTS || !data.draft));
+    return entries.sort((a, b) => a.data.order - b.data.order || b.data.year - a.data.year);
   }
 
-  static getCategory(lang: Lang, id: ProjectCategory): ProjectCategoryInfo {
-    return this.getCategories(lang).find((category) => category.id === id)!;
+  static async getAll(lang: Lang): Promise<Project[]> {
+    return (await this.getEntries(lang)).map(toProject);
   }
 
-  static getProjects(lang: Lang): Project[] {
-    const t = useTranslations(lang).projects;
-    return PROJECTS.map(({ id, category, statValue }) => ({
-      id,
-      category,
-      title: t[id].title,
-      description: t[id].description,
-      techStack: t[id].tags,
-      stats: [{ label: t[id].statLabel, value: lang === 'es' && statValue === 'Instant' ? 'Al instante' : statValue }],
-    }));
+  static async getFeatured(lang: Lang): Promise<Project[]> {
+    return (await this.getAll(lang)).filter((project) => project.featured);
   }
 
-  static getProjectsByCategory(lang: Lang, category: ProjectCategory): Project[] {
-    return this.getProjects(lang).filter((project) => project.category === category);
+  static toProject = toProject;
+  static slugOf = slugOf;
+
+  // Proyecto siguiente en el orden (circular), para la navegación del caso de estudio
+  static async getNext(lang: Lang, slug: string): Promise<Project | undefined> {
+    const all = await this.getAll(lang);
+    if (all.length < 2) return undefined;
+    const i = all.findIndex((project) => project.slug === slug);
+    return all[(i + 1) % all.length];
+  }
+
+  // Cifras destacadas para el Hero: la primera métrica de cada proyecto destacado
+  static async getHighlightMetrics(lang: Lang) {
+    return (await this.getFeatured(lang))
+      .filter((project) => project.metrics.length > 0)
+      .map((project) => ({ ...project.metrics[0], href: project.href, project: project.title }));
+  }
+
+  static async getSites(lang: Lang): Promise<{ site: Site; cover: CollectionEntry<'sites'>['data']['cover'] }[]> {
+    const [sites, projects] = await Promise.all([getCollection('sites'), this.getAll(lang)]);
+    return sites
+      .sort((a, b) => a.data.order - b.data.order)
+      .map(({ id, data }) => ({
+        site: {
+          id,
+          name: data.name,
+          url: data.url,
+          kind: data.kind[lang],
+          summary: data.summary[lang],
+          stack: data.stack,
+          projectHref: projects.find((project) => project.slug === data.project)?.href,
+        },
+        cover: data.cover,
+      }));
   }
 }

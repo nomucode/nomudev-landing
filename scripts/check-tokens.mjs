@@ -15,10 +15,7 @@ const IGNORED_FILES = ['src/styles/theme.css'];
 
 // Componentes heredados pendientes de reconstruir con el sistema (iteración 4 del plan).
 // Se informan como aviso, sin bloquear. Esta lista solo puede encogerse.
-const LEGACY_FILES = [
-  'src/infrastructure/ui/molecules/TVModal.astro',
-  'src/infrastructure/ui/molecules/CyberRainTransition.tsx',
-];
+const LEGACY_FILES = [];
 
 const PALETTE = 'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose';
 const UTILITIES = 'text|bg|border|from|via|to|ring|outline|fill|stroke|shadow|decoration|caret|accent|divide|placeholder';

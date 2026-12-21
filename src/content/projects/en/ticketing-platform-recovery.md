@@ -1,8 +1,7 @@
 ---
 title: Rebuilding a ticketing platform from zero infrastructure
-slug: ticketing-platform-recovery
 lang: en
-type: webapp
+type: cloud
 summary: Rebuilt a ticketing startup that had lost its entire infrastructure. Azure to GCP, 3 environments in 1 week, fully live in 4.
 company: Confidential · Ticketing startup (Valencia)
 engagement: Through Huming Music, as part of integrations between Lanzadera startups

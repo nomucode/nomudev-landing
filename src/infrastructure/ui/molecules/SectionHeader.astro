@@ -7,14 +7,16 @@ interface Props {
   title: string;
   lead?: string;
   align?: 'left' | 'center';
+  level?: 1 | 2; // 1 en la cabecera de una página interior (/work/)
 }
 
-const { index, eyebrow, title, lead, align = 'left' } = Astro.props;
+const { index, eyebrow, title, lead, align = 'left', level = 2 } = Astro.props;
 const centered = align === 'center';
+const Heading = `h${level}` as 'h1' | 'h2';
 ---
 
 <header class={`mb-12 max-w-2xl ${centered ? 'mx-auto text-center' : ''}`} data-reveal>
   <Eyebrow index={index} class={centered ? 'justify-center' : ''}>{eyebrow}</Eyebrow>
-  <h2 class="mt-4 text-h2 font-semibold">{title}</h2>
+  <Heading class="mt-4 text-h2 font-semibold">{title}</Heading>
   {lead && <p class="mt-4 text-lead text-fg-muted">{lead}</p>}
 </header>

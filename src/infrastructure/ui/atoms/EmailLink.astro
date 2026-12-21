@@ -1,0 +1,40 @@
+---
+// Enlace de email protegido contra spam: la dirección nunca está en el HTML.
+// CONTACT.emailEncoded = base64 de la dirección invertida; se decodifica en el cliente al interactuar.
+// Con `reveal`, el texto del enlace es la propia dirección (insertada por JS; sin JS se muestra `fallback`).
+import type { HTMLAttributes } from 'astro/types';
+import { CONTACT } from '../../../application/ProfileService';
+
+type Props = Omit<HTMLAttributes<'a'>, 'href'> & {
+  reveal?: boolean;
+  fallback?: string;
+};
+
+const { reveal = false, fallback = '', class: className, ...attrs } = Astro.props;
+---
+
+<a href="#contact" class={className} data-mail={CONTACT.emailEncoded} {...attrs}>
+  {reveal ? <span data-mail-text>{fallback}</span> : <slot />}
+</a>
+
+<script>
+  const decode = (encoded: string) => [...atob(encoded)].reverse().join('');
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-mail]').forEach((link) => {
+    const address = () => decode(link.dataset.mail ?? '');
+    // El mailto: real solo aparece al interactuar (hover, foco o toque), nunca en el HTML servido
+    const arm = () => { link.href = `mailto:${address()}`; };
+    link.addEventListener('pointerenter', arm, { once: true });
+    link.addEventListener('focus', arm, { once: true });
+    link.addEventListener('touchstart', arm, { once: true, passive: true });
+    link.addEventListener('click', (event) => {
+      if (!link.href.startsWith('mailto:')) {
+        event.preventDefault();
+        arm();
+        window.location.href = link.href;
+      }
+    });
+    const text = link.querySelector<HTMLElement>('[data-mail-text]');
+    if (text) text.textContent = address();
+  });
+</script>

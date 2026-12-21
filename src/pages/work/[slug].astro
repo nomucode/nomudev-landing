@@ -1,0 +1,14 @@
+---
+// Casos de estudio en inglés: /work/<slug>/
+import CaseStudy from '../../infrastructure/ui/templates/CaseStudy.astro';
+import { ProjectService } from '../../application/ProjectService';
+
+export async function getStaticPaths() {
+  const entries = await ProjectService.getEntries('en');
+  return entries.map((entry) => ({ params: { slug: ProjectService.slugOf(entry) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<CaseStudy entry={entry} />

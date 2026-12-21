@@ -16,9 +16,10 @@ interface Props {
   jsonLd?: string;
   ogImage?: string;
   noindex?: boolean;
+  ogType?: 'website' | 'profile' | 'article';
 }
 
-const { title, description, alternates, jsonLd, ogImage, noindex = false } = Astro.props;
+const { title, description, alternates, jsonLd, ogImage, noindex = false, ogType = 'website' } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const meta = LOCALE_META[lang];
@@ -26,7 +27,7 @@ const meta = LOCALE_META[lang];
 const absolute = (path: string) => new URL(path, SITE.url).href;
 const canonical = absolute(alternates[lang]);
 const image = absolute(ogImage ?? `/og/nomudev-${lang}.png`);
-const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const otherLang: Lang = lang === 'en' ? 'es' : 'en';
 ---
 
 <!doctype html>
@@ -39,10 +40,10 @@ const otherLang: Lang = lang === 'es' ? 'en' : 'es';
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <link rel="canonical" href={canonical} />
     {LANGS.map((l) => <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={absolute(alternates[l])} />)}
-    <link rel="alternate" hreflang="x-default" href={absolute(alternates.es)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(alternates.en)} />
 
     <!-- Open Graph / redes -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -56,12 +57,6 @@ const otherLang: Lang = lang === 'es' ? 'en' : 'es';
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-
-    <!-- SEO local -->
-    <meta name="geo.region" content={SITE.regionCode} />
-    <meta name="geo.placename" content={SITE.locality} />
-    <meta name="geo.position" content={`${SITE.geo.latitude};${SITE.geo.longitude}`} />
-    <meta name="ICBM" content={`${SITE.geo.latitude}, ${SITE.geo.longitude}`} />
 
     <meta name="theme-color" content="#09090b" /><!-- tokens-ignore: meta requiere un literal (= --zinc-950) -->
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />

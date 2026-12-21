@@ -1,0 +1,51 @@
+---
+// Card de una web diseñada y desarrollada: captura, nombre, tipo, una línea, stack y enlace externo.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Site } from '../../../domain/models';
+import Badge from '../atoms/Badge.astro';
+import { getLang, useTranslations } from '../../../i18n';
+
+interface Props {
+  site: Site;
+  cover: ImageMetadata;
+  revealIndex?: number;
+  class?: string;
+}
+
+const { site, cover, revealIndex = 0, class: className } = Astro.props;
+const t = useTranslations(getLang(Astro.currentLocale)).websites;
+---
+
+<article class={['bento-cell group flex flex-col', className].filter(Boolean).join(' ')} style={`--reveal-i: ${revealIndex}`} data-reveal>
+  <a href={site.url} target="_blank" rel="noopener noreferrer" class="block overflow-hidden border-b border-line" tabindex="-1" aria-hidden="true">
+    <Image
+      src={cover}
+      alt=""
+      widths={[480, 960]}
+      sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+      class="aspect-16/10 w-full object-cover object-top transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:scale-[1.03]"
+    />
+  </a>
+
+  <div class="relative flex flex-1 flex-col p-6">
+    <p class="font-mono text-eyebrow uppercase text-fg-subtle">{site.kind}</p>
+    <h3 class="mt-2 text-h3 font-semibold">{site.name}</h3>
+    <p class="mt-2 text-sm text-fg-muted">{site.summary}</p>
+
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {site.stack.map((tech) => <li><Badge>{tech}</Badge></li>)}
+    </ul>
+
+    <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5 text-sm font-medium">
+      <a href={site.url} target="_blank" rel="noopener noreferrer" class="text-fg transition-colors hover:text-primary" aria-label={t.visitAria(site.name)}>
+        {t.visit} <span aria-hidden="true">↗</span>
+      </a>
+      {site.projectHref && (
+        <a href={site.projectHref} class="text-fg-muted transition-colors hover:text-primary">
+          {t.caseStudy} <span aria-hidden="true">→</span>
+        </a>
+      )}
+    </div>
+  </div>
+</article>

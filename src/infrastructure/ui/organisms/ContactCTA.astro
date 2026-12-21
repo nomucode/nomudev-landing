@@ -1,13 +1,18 @@
 ---
-import { AVAILABILITY, LINKEDIN_URL } from '../../../application/ProfileService';
+// Cierre: email (principal, protegido contra spam), LinkedIn y GitHub.
+import { Github, Linkedin, Mail } from 'lucide-astro';
+import { CONTACT } from '../../../application/ProfileService';
 import { getLang, useTranslations } from '../../../i18n';
 import Eyebrow from '../atoms/Eyebrow.astro';
-import Button from '../atoms/Button.astro';
+import EmailLink from '../atoms/EmailLink.astro';
 import StatusDot from '../atoms/StatusDot.astro';
 
 const lang = getLang(Astro.currentLocale);
 const dict = useTranslations(lang);
 const t = dict.contact;
+
+const primary = 'group/btn inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-base font-medium text-canvas transition-all duration-(--duration-fast) hover:bg-primary-hover hover:shadow-glow';
+const secondary = 'inline-flex h-12 items-center justify-center gap-2 rounded-md border border-line bg-raised px-5 text-base font-medium text-fg transition-colors hover:border-line-strong hover:bg-overlay';
 ---
 
 <section id="contact" class="section-y scroll-mt-16">
@@ -18,33 +23,28 @@ const t = dict.contact;
 
       <Eyebrow index="05" class="justify-center">{t.eyebrow}</Eyebrow>
       <h2 class="mx-auto mt-4 max-w-2xl text-h2 font-semibold">{t.title}</h2>
-      <p class="mx-auto mt-6 max-w-[60ch] text-lead text-fg-muted">{t.body(AVAILABILITY.responseTime[lang])}</p>
+      <p class="mx-auto mt-6 max-w-[60ch] text-lead text-fg-muted">{t.body}</p>
 
-      <div class="mt-10 flex flex-col items-center gap-3">
-        <Button href={LINKEDIN_URL} external size="lg" aria-label={t.ctaAria}>
-          {t.cta} <span aria-hidden="true">↗</span>
-        </Button>
-        <p class="text-sm text-fg-subtle">{t.micro}</p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <EmailLink class={primary}>
+          <Mail class="size-5" stroke-width={1.5} /> {t.email}
+        </EmailLink>
+        <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" class={secondary} aria-label={`${t.linkedin} ${dict.a11y.newTab}`}>
+          <Linkedin class="size-5" stroke-width={1.5} /> {t.linkedin} <span aria-hidden="true" class="text-fg-subtle">↗</span>
+        </a>
+        <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" class={secondary} aria-label={`${t.github} ${dict.a11y.newTab}`}>
+          <Github class="size-5" stroke-width={1.5} /> {t.github} <span aria-hidden="true" class="text-fg-subtle">↗</span>
+        </a>
       </div>
 
-      <!-- Haz de luz que conecta los tres pasos (visible en los huecos entre tarjetas) -->
-      <div class="relative mx-auto mt-14 max-w-4xl">
-        <div class="beam absolute inset-x-0 top-1/2 hidden sm:block" aria-hidden="true"></div>
-        <ol class="relative grid gap-4 text-left sm:grid-cols-3">
-          {t.steps.map((step, i) => (
-            <li class="relative rounded-lg border border-line bg-raised p-5">
-              <p class="font-mono text-eyebrow text-primary">{String(i + 1).padStart(2, '0')}</p>
-              <p class="mt-2 font-semibold text-fg">{step.title}</p>
-              <p class="mt-1 text-sm text-fg-muted">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <p class="mt-6 text-sm text-fg-muted">
+        {t.emailLabel}: <EmailLink reveal fallback={t.emailNoJs} class="font-mono text-fg-body underline-offset-4 hover:text-primary hover:underline" />
+      </p>
 
       <p class="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-fg-muted">
-        <span class="inline-flex items-center gap-2"><StatusDot /> {t.taking(AVAILABILITY.slots, AVAILABILITY.period[lang])}</span>
+        <span class="inline-flex items-center gap-2"><StatusDot /> {dict.hero.status}</span>
         <span aria-hidden="true" class="text-fg-subtle">·</span>
-        <span>{t.currently(dict.about.roleTitle)}</span>
+        <span>{t.location}</span>
       </p>
     </div>
   </div>

@@ -1,5 +1,6 @@
 // src/content.config.ts — Colección de proyectos (CLAUDE.md, sección 2.2)
 // Un archivo Markdown por proyecto e idioma: src/content/projects/{en,es}/<slug>.md
+// El slug sale del nombre del archivo (igual en los dos idiomas); el id de la entrada es '<lang>/<slug>'.
 import { defineCollection, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 
@@ -8,9 +9,8 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      slug: z.string(), // igual en los dos idiomas
       lang: z.enum(['en', 'es']),
-      type: z.enum(['webapp', 'erp', 'landing', 'desktop', 'ai', 'backend']),
+      type: z.enum(['architecture', 'cloud', 'webapp', 'ai', 'backend', 'erp', 'landing', 'desktop']),
       summary: z.string().max(140), // una línea de impacto para la card
       company: z.string(), // o "Confidential"
       companyUrl: z.string().url().optional(),

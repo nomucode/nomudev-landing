@@ -1,8 +1,7 @@
 ---
 title: Reconstruir una plataforma de venta de entradas sin infraestructura
-slug: ticketing-platform-recovery
 lang: es
-type: webapp
+type: cloud
 summary: Reconstruí una ticketera que había perdido toda su infraestructura. De Azure a GCP, 3 entornos en 1 semana y operativa en 4.
 company: Confidencial · Startup de venta de entradas (Valencia)
 engagement: A través de Huming Music, dentro de las integraciones entre startups de Lanzadera

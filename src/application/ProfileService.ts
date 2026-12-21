@@ -1,40 +1,37 @@
 // src/application/ProfileService.ts
 // Datos estructurales del perfil de Noel (fuente: CV, sección 1.0 de CLAUDE.md). El copy localizado vive en src/i18n.
-import type { Lang } from '../i18n';
-
-// Único canal de contacto público (decisión de Noel: sin email, teléfono ni agenda)
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/nomudev/';
+import type { SkillGroup } from '../domain/models';
 
 export const SITE = {
   url: 'https://nomudev.com',
   brand: 'nomudev',
-  // Zona de servicio para SEO local (sin dirección postal pública)
-  locality: 'Valencia',
-  region: 'Comunitat Valenciana',
-  regionCode: 'ES-VC',
-  country: 'ES',
-  geo: { latitude: 39.4699, longitude: -0.3763 },
-  areaServed: ['Valencia', 'Comunitat Valenciana', 'España'],
 };
 
-// [[PENDIENTE de validar por Noel]]: plazas, trimestre, tiempo de respuesta y condiciones de la llamada
-export const AVAILABILITY = {
-  slots: 2,
-  period: { es: 'T1 2027', en: 'Q1 2027' } satisfies Record<Lang, string>,
-  responseTime: { es: '24 horas', en: '24 hours' } satisfies Record<Lang, string>,
-  responseTimeShort: '24 h',
+// Canales de contacto públicos. El email NUNCA va en texto plano (ni en el HTML ni en este repo, que es público):
+// base64 de la dirección invertida; lo decodifica EmailLink.astro en el cliente.
+export const CONTACT = {
+  linkedin: 'https://www.linkedin.com/in/nomudev/',
+  github: 'https://github.com/nomucode',
+  githubHandle: 'nomucode',
+  emailEncoded: 'bW9jLmxpYW1nQGlyZG9ybWxlb24=',
 };
 
 export const PROFILE = {
   name: 'Noel Muñoz',
-  jobTitle: { es: 'Ingeniero de software full-stack y CTO', en: 'Full-stack software engineer and CTO' } satisfies Record<Lang, string>,
-  stack: ['Next.js', 'React', 'TypeScript', 'Spring Boot', 'Python', 'Google Cloud', 'Docker', 'CI/CD', 'Vertex AI'],
-  knowsAbout: ['Domain-Driven Design', 'Hexagonal architecture', 'Next.js', 'Spring Boot', 'Python', 'Google Cloud', 'ERP development', 'Legacy migration'],
-  proof: ['-50%', '<50ms'],
-  timeline: [
-    { year: '2025', company: 'UNNE' },
-    { year: '2025', company: 'Huming Music' },
-    { year: '2024', company: 'Infinity Apps' },
-    { year: 'DAM', company: 'I.E.S. Abastos' },
-  ],
+  locality: 'Valencia',
+  country: 'ES',
+  timezone: 'CET (UTC+1)',
+  languages: ['es', 'ca', 'en'],
+  knowsAbout: ['Full-stack development', 'Next.js', 'Vue.js', 'FastAPI', 'Spring Boot', 'Google Cloud', 'Terraform', 'Vertex AI', 'LangChain', 'Domain-Driven Design', 'Hexagonal architecture', 'Legacy migration'],
+  alumniOf: 'I.E.S. Abastos',
+  heroStack: ['Next.js', 'Vue', 'FastAPI', 'Spring Boot', 'GCP'], // tarjeta del Hero
 };
+
+// Stack agrupado (los nombres de las tecnologías no se traducen; las etiquetas de grupo, en i18n)
+export const SKILLS: SkillGroup[] = [
+  { id: 'frontend', items: ['Next.js', 'React', 'Vue.js', 'TypeScript', 'Tailwind CSS'] },
+  { id: 'backend', items: ['Python', 'FastAPI', 'Java', 'Spring Boot', 'REST APIs', 'Async queues'] },
+  { id: 'cloud', items: ['Google Cloud', 'Cloud Run', 'GKE', 'Compute Engine', 'Cloud Build', 'Terraform', 'Docker', 'CI/CD', 'Azure'] },
+  { id: 'data', items: ['MongoDB', 'Vertex AI', 'LangChain', 'LLM integration', 'Spotify & Soundcharts APIs'] },
+  { id: 'practices', items: ['Domain-Driven Design', 'Hexagonal architecture', 'Clean Architecture', 'Legacy migration', 'Scrum', 'Jira'] },
+];

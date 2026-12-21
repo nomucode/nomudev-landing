@@ -1,8 +1,21 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+
+// URLs indexadas de la versión anterior (servicios freelance, inglés en /en/). GitHub Pages no admite
+// redirecciones de servidor: Astro genera una página meta-refresh con canónica en cada ruta.
+const redirects = {
+  '/en': '/',
+  '/en/web-development-valencia': '/',
+  '/en/web-app-development': '/',
+  '/en/desktop-app-development': '/',
+  '/en/custom-erp-development': '/',
+  '/desarrollo-web-valencia': '/es/',
+  '/desarrollo-aplicaciones-web-valencia': '/es/',
+  '/aplicaciones-escritorio-a-medida': '/es/',
+  '/erp-a-medida-valencia': '/es/',
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,15 +23,15 @@ export default defineConfig({
   // Todas las URLs terminan en "/" (coincide con la salida en directorios de GitHub Pages y con las canónicas)
   trailingSlash: 'always',
   i18n: {
-    defaultLocale: 'es',
-    locales: ['es', 'en'],
+    defaultLocale: 'en',
+    locales: ['en', 'es'],
     routing: { prefixDefaultLocale: false },
   },
+  redirects,
   integrations: [
-    react(),
     sitemap({
-      i18n: { defaultLocale: 'es', locales: { es: 'es-ES', en: 'en' } },
-      filter: (page) => !page.includes('/design-system') && !page.includes('/privacy'),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es-ES' } },
+      filter: (page) => !page.includes('/privacy/') && !page.includes('/privacidad/') && !Object.keys(redirects).some((from) => page === `https://nomudev.com${from}/`),
     }),
   ],
   build: {

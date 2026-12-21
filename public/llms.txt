@@ -1,30 +1,25 @@
-# nomudev — Noel Muñoz, desarrollo de software a medida en Valencia (España)
+# nomudev — Noel Muñoz, Full-stack Engineer · Cloud & Applied AI
 
-> Noel Muñoz es ingeniero de software full-stack y CTO con base en Valencia, España. Bajo la marca nomudev desarrolla software a medida para empresas de Valencia, la Comunitat Valenciana y toda España (también en remoto e internacionalmente): webs y landing pages de alto rendimiento, aplicaciones web, aplicaciones de escritorio y ERPs con automatización de procesos. Trabaja con arquitectura hexagonal y Domain-Driven Design sobre Next.js, Spring Boot, Python y Google Cloud. Contacto: LinkedIn (https://www.linkedin.com/in/nomudev/).
+> Noel Muñoz is a full-stack software engineer based in Valencia, Spain, open to full-time roles (remote or in Valencia). He builds products end to end: Next.js and Vue interfaces, FastAPI and Spring Boot backends, infrastructure on Google Cloud with Terraform, and AI features with Vertex AI and LangChain. He applies Domain-Driven Design and hexagonal architecture to modernise legacy systems, and has led small development teams. Contact: LinkedIn (https://www.linkedin.com/in/nomudev/) or email via the contact section of the site. GitHub: https://github.com/nomucode
 
-## Servicios (español)
+## Case studies
 
-- [Desarrollo web y landing pages en Valencia](https://nomudev.com/desarrollo-web-valencia/): webs corporativas y landings rápidas, con SEO técnico y orientadas a conversión.
-- [Desarrollo de aplicaciones web a medida en Valencia](https://nomudev.com/desarrollo-aplicaciones-web-valencia/): aplicaciones web, SaaS y MVPs con Next.js, Spring Boot y Google Cloud.
-- [Aplicaciones de escritorio a medida](https://nomudev.com/aplicaciones-escritorio-a-medida/): apps para Windows y macOS que funcionan sin conexión e integran hardware.
-- [ERP a medida y automatización de procesos en Valencia](https://nomudev.com/erp-a-medida-valencia/): ERPs y CRMs a medida, migración de sistemas heredados por fases e integraciones.
+- [Re-architecting a superyacht Alarm Monitoring System](https://nomudev.com/work/etech-yachting-ams/): E-Tech Yachting, 2024. Migration from a monolith to DDD and hexagonal architecture (FastAPI + Vue.js, Sass to Tailwind CSS). Adapting the system to a new yacht went from 2 weeks to 3 days, with 60% less code.
+- [Rebuilding a ticketing platform from zero infrastructure](https://nomudev.com/work/ticketing-platform-recovery/): confidential ticketing startup in Valencia, 2025. Migration from Azure to Google Cloud with Terraform (Cloud Run, GKE, Cloud Build, MongoDB Atlas). Infrastructure and CI/CD for 3 environments built solo in 1 week; fully operational in 4 weeks; team of 4 developers led.
 
-## Services (English)
+## Websites designed and built
 
-- [Website & landing page development](https://nomudev.com/en/web-development-valencia/)
-- [Custom web app development](https://nomudev.com/en/web-app-development/)
-- [Custom desktop app development](https://nomudev.com/en/desktop-app-development/)
-- [Custom ERP development & process automation](https://nomudev.com/en/custom-erp-development/)
+Ribarock, Eventos Skuby, Triz Jordán, Consultoría Quintaesencia, InfinityApps · Odoo, ECO-ONE and AMEV (Next.js, WordPress).
 
-## Datos clave
+## Key facts
 
-- Ubicación: Valencia, Comunitat Valenciana, España. Trabaja en remoto con toda España.
-- Rol actual: CTO en UNNE (arquitectura, core backend, dirección de equipo con Scrum).
-- Experiencia: Huming Music (migración de ERP a Next.js, datos musicales con Vertex AI), Infinity Apps (plataforma de catálogo musical).
-- Proceso: mensaje por LinkedIn → llamada de diagnóstico gratuita de 30 minutos → propuesta con alcance, plazos y precio cerrados.
-- Idiomas: español, valenciano, inglés.
+- Location: Valencia, Spain (CET). Open to remote.
+- Stack: Next.js, React, Vue.js, TypeScript, Python, FastAPI, Java, Spring Boot, Google Cloud, Terraform, Docker, MongoDB, Vertex AI, LangChain.
+- Languages: Spanish and Valencian (native), English (B2).
+- Education: Advanced Diploma in Multiplatform Application Development (DAM).
 
-## Páginas principales
+## Main pages
 
-- [Inicio (español)](https://nomudev.com/)
-- [Home (English)](https://nomudev.com/en/)
+- [Home (English)](https://nomudev.com/)
+- [Inicio (español)](https://nomudev.com/es/)
+- [Case studies](https://nomudev.com/work/)

@@ -12,17 +12,17 @@
 - **Audiencia:** recruiters, hiring managers y CTOs. En 30 segundos tienen que saber qué rol hace, qué ha construido, con qué stack, si encaja y cómo contactarle.
 - **Ya no es una web de servicios freelance.** Desaparecen las plazas por trimestre, los precios, la llamada de diagnóstico, la propuesta cerrada, el SEO local de servicios y el JSON-LD `ProfessionalService`.
 
-### ⚠️ Remodelación en curso
-El repo todavía contiene la versión de servicios freelance (páginas de servicio, `Services`, `Faq`, `AVAILABILITY`…). La remodelación sigue el **Plan de ejecución de la sección 4** (iteraciones I1–I9). Mientras no esté terminada, lo que describe este documento es el **objetivo**; el **estado actual** se indica con *(hoy: …)*.
+### Estado (22 dic 2026)
+La remodelación a portfolio de empleo está **implementada** (I1–I9): inglés en `/` y español en `/es/`, redirecciones de las URLs antiguas, home `Hero → Work → Websites → Skills → About → Contact`, casos de estudio en `/work/<slug>/`, `/work/`, privacidad en los dos idiomas, email protegido y **sin foto** (decisión de Noel: perfil más genérico; el Hero usa la tarjeta `ProfileCard`, un "archivo de configuración" con el perfil). Lo que queda es **contenido**: más proyectos y publicar los borradores.
 
 ### Stack y despliegue
-- **Stack:** Astro 5 (salida estática) + Tailwind CSS v4 (plugin de Vite, sin `tailwind.config.js`). Fuentes Inter y JetBrains Mono en versión variable (`@fontsource-variable/*`). Iconos con `lucide-astro`. *(Hoy también está la integración `@astrojs/react`, que no usa ninguna página: se elimina en I3.)*
+- **Stack:** Astro 5 (salida estática) + Tailwind CSS v4 (plugin de Vite, sin `tailwind.config.js`). Fuentes Inter y JetBrains Mono en versión variable (`@fontsource-variable/*`). Iconos con `lucide-astro`. No hay React ni islas: el JS de cliente son tres scripts pequeños incrustados (entradas `[data-reveal]`, spotlight de `BentoCell` y `EmailLink`).
 - **Despliegue:** cada push a `master` se publica en GitHub Pages ([.github/workflows/astro.yml](.github/workflows/astro.yml), Node 20). El dominio está en [public/CNAME](public/CNAME) y existe [public/.nojekyll](public/.nojekyll). **No borres ninguno de los dos.** GitHub Pages no admite redirecciones de servidor: se usan los `redirects` de Astro, que generan páginas meta-refresh.
 - **Arquitectura:** capas `src/domain` (tipos) → `src/application` (datos/servicios) → `src/infrastructure/ui` (atoms / molecules / organisms / templates) → `src/pages`. Respeta esta separación.
 - **Layout:** [src/layouts/Layout.astro](src/layouts/Layout.astro) incluye la Navbar, el Footer, el skip-link, la textura de grano, el JSON-LD y el IntersectionObserver de las entradas. Las páginas solo aportan su `<main>`.
 
 ### Idiomas (i18n)
-- **Inglés principal, sin prefijo (`/`), y español en `/es/`.** *(Hoy es al revés: español en `/` e inglés en `/en/`. Se invierte en I2 y se añaden las redirecciones de `/en/…`.)*
+- **Inglés principal, sin prefijo (`/`), y español en `/es/`.** Rutas: `/` · `/work/` · `/work/<slug>/` · `/privacy/`, y en español `/es/` · `/es/work/` · `/es/work/<slug>/` · `/es/privacidad/`.
 - `trailingSlash: 'always'`: **todas las rutas internas terminan en `/`**.
 - Todo el copy vive en `src/i18n/en.ts` (define el tipo `Dict`) y `src/i18n/es.ts` (replica su forma). El contenido de los proyectos vive en la Content Collection (`src/content/projects/{en,es}/`).
 - Los componentes obtienen el idioma con `getLang(Astro.currentLocale)` y el texto con `useTranslations(lang)`, y las rutas con `localizePath()` ([src/i18n/config.ts](src/i18n/config.ts)).
@@ -36,16 +36,17 @@ El repo todavía contiene la versión de servicios freelance (páginas de servic
 - **Gobernanza:** `npm run check` ejecuta `lint:tokens` (falla con hex, rgb/hsl, paleta de Tailwind o valores arbitrarios de color/tamaño fuera de `theme.css`; una excepción justificada lleva `tokens-ignore` en la línea) y `check:contrast` (todos los pares texto/fondo deben cumplir AA). CI lo ejecuta antes del build. La lista `LEGACY_FILES` de [scripts/check-tokens.mjs](scripts/check-tokens.mjs) solo puede encogerse.
 
 ### Componentes reutilizables existentes
-- **Átomos:** `Button` (`primary | secondary | ghost`, `href`, `external`), `Badge` (`tone`), `Eyebrow` (`index`), `StatusDot`.
-- **Moléculas:** `BentoCell` (contenedor con spotlight), `SectionHeader` (eyebrow + H2 + lead), `StatBlock` (métrica), `ProjectCard`, `SectionDivider`.
+- **Átomos:** `Button` (`primary | secondary | ghost`, `href`, `external`), `Badge` (`tone`), `Eyebrow` (`index`), `StatusDot`, `EmailLink` (email protegido; `reveal` muestra la dirección).
+- **Moléculas:** `BentoCell` (contenedor con spotlight), `SectionHeader` (eyebrow + H2/H1 + lead), `StatBlock` (métrica), `ProjectCard`, `ProjectCover` (portada o ilustración del DS en el color del tipo), `SiteCard`, `ProfileCard`, `SectionDivider`.
+- **Plantillas:** `HomePage`, `WorkIndex`, `CaseStudy`, `PrivacyPage`.
 - **Logo:** el diseño es el de `public/images/3d/nomudevLogoVector.svg` (archivo maestro, **no se referencia**). La web usa [src/assets/brand/nomudev-mark.png](src/assets/brand/nomudev-mark.png) a través de `<Image>`.
-- **Foto:** `src/assets/images/noel-munoz.jpg` (627×627).
+- **Sin foto** (decisión de Noel). No se añade ninguna imagen personal.
 
 ### SEO
 - [Layout.astro](src/layouts/Layout.astro) exige `title`, `description` y `alternates` (ruta en cada idioma) y genera la canónica, el hreflang (`en`, `es-ES`, `x-default`→en) y Open Graph/Twitter.
-- Los datos estructurales salen de [SeoService.ts](src/application/SeoService.ts) en un único `@graph`. **Objetivo:** la home lleva `WebSite` + `ProfilePage` con `mainEntity: Person` (`jobTitle`, `sameAs` LinkedIn + GitHub, `knowsAbout`, `alumniOf`); cada proyecto, `CreativeWork` + `BreadcrumbList`.
+- Los datos estructurales salen de [SeoService.ts](src/application/SeoService.ts) en un único `@graph`: la home lleva `WebSite` + `ProfilePage` con `mainEntity: Person` (`jobTitle`, `sameAs` LinkedIn + GitHub, `knowsAbout`, `alumniOf`); cada proyecto, `CreativeWork` + `BreadcrumbList`.
 - También forman parte: `@astrojs/sitemap` (excluye `/privacy/`), [public/robots.txt](public/robots.txt) (crawlers de IA permitidos), [public/llms.txt](public/llms.txt) (resumen del perfil para LLMs: **actualizarlo si cambian el perfil, los proyectos o las rutas**), las imágenes OG por idioma y los favicons, que se regeneran con `npm run brand` ([scripts/generate-brand-assets.mjs](scripts/generate-brand-assets.mjs)).
-- **URLs antiguas que hay que redirigir (I2):** `/en/` → `/`; servicios en español (`/desarrollo-web-valencia/`, `/desarrollo-aplicaciones-web-valencia/`, `/aplicaciones-escritorio-a-medida/`, `/erp-a-medida-valencia/`) → `/es/`; servicios en inglés (`/en/web-development-valencia/`, `/en/web-app-development/`, `/en/desktop-app-development/`, `/en/custom-erp-development/`) → `/`. Si en el futuro cambia una ruta indexada, también se añade una redirección.
+- **URLs antiguas redirigidas** (`redirects` en [astro.config.mjs](astro.config.mjs)): `/en/` → `/`; servicios en español (`/desarrollo-web-valencia/`, `/desarrollo-aplicaciones-web-valencia/`, `/aplicaciones-escritorio-a-medida/`, `/erp-a-medida-valencia/`) → `/es/`; servicios en inglés (`/en/web-development-valencia/`, `/en/web-app-development/`, `/en/desktop-app-development/`, `/en/custom-erp-development/`) → `/`. Si en el futuro cambia una ruta indexada, también se añade una redirección.
 
 ### Comandos
 ```sh
@@ -58,9 +59,8 @@ npm run brand      # regenera OG y favicons
 ```
 No hay tests. Un cambio se da por válido cuando `npm run check` y `npm run build` terminan sin errores y la página se revisa visualmente en móvil (375px) y en escritorio (1440px), en los dos idiomas. Las capturas con Chrome sin interfaz tienen un ancho mínimo de 500px: para revisar móvil, carga la página dentro de un `<iframe>` de 375px.
 
-### Deuda conocida
-- [privacy.astro](src/pages/privacy.astro) está solo en inglés, con `noindex`, usa `prose` sin tener `@tailwindcss/typography`, su "Last Updated" muestra la fecha del build y habla de cookies y analítica que no existen. Se reescribe en I9 en los dos idiomas. El RGPD exige un medio de contacto para ejercer los derechos de privacidad: el email publicado sirve para eso.
-- Código muerto (se elimina en I3): `TVModal`, `ContactButton`, `CyberRainTransition`, `src/assets/astro.svg` y `background.svg`. El filtro del sitemap excluye `/design-system`, una página que no existe.
+### Borradores
+`draft: true` (por defecto) oculta un proyecto en el build de producción: no sale en la home, ni en `/work/`, ni en el Hero, ni tiene página. En `npm run dev`, o con `SHOW_DRAFTS=1 npm run build`, se ven con la etiqueta "Draft" y un aviso, y su página lleva `noindex`. **Antes de hacer push**, los proyectos validados por Noel pasan a `draft: false`; si no, la sección de proyectos sale vacía.
 
 ### Reglas de trabajo para Claude
 1. Implementa **una iteración del plan (sección 4) cada vez** y no avances sin validación del usuario.
@@ -242,14 +242,14 @@ Páginas de servicio y su plantilla (`ServicePage`, `ServiceIllustration`, `serv
 Cada iteración se cierra con `npm run check` y `npm run build` sin errores, revisión visual en 375px y 1440px en los dos idiomas, y la validación de Noel antes de pasar a la siguiente.
 
 - [x] **I1 · CLAUDE.md.** Reescribir este documento con el nuevo objetivo, posicionamiento, estructura y plan.
-- [ ] **I2 · Invertir los idiomas y redirigir.** `defaultLocale: 'en'`, español en `/es/`, `config.ts` (`DEFAULT_LANG`, `getLang`, `localizePath`), mover las páginas, `x-default`→en, quitar la geo-meta y añadir los `redirects` de la sección 0.
-- [ ] **I3 · Eliminar la capa de servicios y el código muerto.** Lo de la sección 3.4, más `TVModal`, `ContactButton`, `CyberRainTransition`, los SVG sin usar, `@astrojs/react` y React. En `ProfileService`, `AVAILABILITY` se sustituye por `CONTACT` y `OPEN_TO`. `SeoService` pasa a `WebSite` + `ProfilePage`/`Person`. Encoger `LEGACY_FILES`.
-- [~] **I4 · Content Collection de proyectos.** ✅ `content.config.ts` y el primer proyecto. Falta: `ProjectService` sobre `getCollection` (se hace junto a I5/I6, cuando la home y `/work/` lo consuman).
-- [ ] **I5 · Caso de estudio y `/work/`.** Plantillas `CaseStudy` y `WorkIndex`, rutas en los dos idiomas y JSON-LD `CreativeWork` + `BreadcrumbList`.
-- [ ] **I6 · Hero + Selected work + Websites.** Nuevo `Hero`, `Work` y `ProjectCard` con portada y enlace, y la sección `Websites` con `SiteCard`.
-- [ ] **I7 · Skills.** Nuevo organismo con el stack agrupado.
-- [ ] **I8 · About + Contact + Navbar + Footer.** Incluye el email protegido contra spam (sección 3.2).
-- [ ] **I9 · Copy, privacidad y metadatos.** Revisión final de `en.ts`/`es.ts`, `privacy` en los dos idiomas (sin cookies ni analítica, fecha fija), `llms.txt`, el filtro del sitemap, las imágenes OG (`npm run brand`) y el README.
+- [x] **I2 · Invertir los idiomas y redirigir.** `defaultLocale: 'en'`, español en `/es/`, `config.ts` (`DEFAULT_LANG`, `getLang`, `localizePath`), mover las páginas, `x-default`→en, quitar la geo-meta y añadir los `redirects` de la sección 0.
+- [x] **I3 · Eliminar la capa de servicios y el código muerto.** Lo de la sección 3.4, más `TVModal`, `ContactButton`, `CyberRainTransition`, los SVG sin usar, `@astrojs/react` y React. En `ProfileService`, `AVAILABILITY` se sustituye por `CONTACT` y `OPEN_TO`. `SeoService` pasa a `WebSite` + `ProfilePage`/`Person`. Encoger `LEGACY_FILES`.
+- [x] **I4 · Content Collection de proyectos.** `content.config.ts` (`projects` + `sites`) y `ProjectService` sobre `getCollection`.
+- [x] **I5 · Caso de estudio y `/work/`.** Plantillas `CaseStudy` y `WorkIndex`, rutas en los dos idiomas y JSON-LD `CreativeWork` + `BreadcrumbList`.
+- [x] **I6 · Hero + Selected work + Websites.** Nuevo `Hero`, `Work` y `ProjectCard` con portada y enlace, y la sección `Websites` con `SiteCard`.
+- [x] **I7 · Skills.** Nuevo organismo con el stack agrupado.
+- [x] **I8 · About + Contact + Navbar + Footer.** Incluye el email protegido contra spam (sección 3.2).
+- [x] **I9 · Copy, privacidad y metadatos.** Revisión final de `en.ts`/`es.ts`, `privacy` en los dos idiomas (sin cookies ni analítica, fecha fija), `llms.txt`, el filtro del sitemap, las imágenes OG (`npm run brand`) y el README.
 - [ ] **Contenido.** A medida que Noel aporte cada proyecto (reto, solución, rol, stack, resultados, capturas, enlaces), se crea su `.md` en los dos idiomas como borrador y se marca en la tabla de la sección 2.2.
 
 ### Backlog (después del lanzamiento)

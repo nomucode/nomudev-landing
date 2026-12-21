@@ -8,15 +8,15 @@ const MARK = 'src/assets/brand/nomudev-mark.png';
 const C = { canvas: '#09090b', fg: '#fafafa', muted: '#a1a1aa', subtle: '#8a8a93', primary: '#29b6f6', success: '#00e676', line: '#27272a' };
 
 const og = {
-  es: {
-    eyebrow: 'NOEL MUÑOZ · CTO E INGENIERO FULL-STACK',
-    title: ['Desarrollo de software', 'a medida en Valencia'],
-    sub: 'Webs · Aplicaciones web · Escritorio · ERPs',
-  },
   en: {
-    eyebrow: 'NOEL MUÑOZ · CTO & FULL-STACK ENGINEER',
-    title: ['Custom software that', 'runs your business'],
-    sub: 'Websites · Web apps · Desktop apps · ERPs',
+    eyebrow: 'NOEL MUÑOZ · OPEN TO FULL-TIME ROLES',
+    title: ['Full-stack Engineer', 'Cloud & Applied AI'],
+    sub: 'Next.js · Vue · FastAPI · Spring Boot · Google Cloud',
+  },
+  es: {
+    eyebrow: 'NOEL MUÑOZ · ABIERTO A NUEVOS PUESTOS',
+    title: ['Ingeniero full-stack', 'Cloud e IA aplicada'],
+    sub: 'Next.js · Vue · FastAPI · Spring Boot · Google Cloud',
   },
 };
 

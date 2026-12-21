@@ -1,21 +1,13 @@
 // src/i18n/index.ts — Acceso al copy según el idioma
-import { es } from './es';
 import { en } from './en';
-import { servicesEs } from './services.es';
-import { servicesEn } from './services.en';
+import { es } from './es';
 import type { Lang } from './config';
 
 export * from './config';
-export type { Dict } from './es';
-export type { ServicePageContent } from './services.es';
+export type { Dict } from './en';
 
-const dictionaries = { es, en };
-const servicePages = { es: servicesEs, en: servicesEn };
+const dictionaries = { en, es };
 
 export function useTranslations(lang: Lang) {
   return dictionaries[lang];
-}
-
-export function useServicePages(lang: Lang) {
-  return servicePages[lang];
 }
