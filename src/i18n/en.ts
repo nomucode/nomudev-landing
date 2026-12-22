@@ -95,6 +95,7 @@ export const en = {
     eyebrow: 'Skills',
     title: 'The stack I work with.',
     lead: 'Grouped by where it sits in a product. Every item here has been used in real projects.',
+    core: 'Core stack',
     groups: {
       frontend: 'Frontend',
       backend: 'Backend',

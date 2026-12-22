@@ -1,7 +1,7 @@
 ---
 // Stack agrupado por capa del producto. Sin barras ni porcentajes de nivel.
-import { Cloud, Database, LayoutTemplate, Server, Workflow } from 'lucide-astro';
-import { SKILLS } from '../../../application/ProfileService';
+import { Cloud, Database, LayoutTemplate, Server, Sparkles, Workflow } from 'lucide-astro';
+import { CORE_SKILLS, SKILLS } from '../../../application/ProfileService';
 import SectionHeader from '../molecules/SectionHeader.astro';
 import BentoCell from '../molecules/BentoCell.astro';
 import { getLang, useTranslations } from '../../../i18n';
@@ -12,9 +12,26 @@ const icons = { frontend: LayoutTemplate, backend: Server, cloud: Cloud, data: D
 
 <section id="skills" class="section-y scroll-mt-16">
   <div class="container-page">
-    <SectionHeader index="03" eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+    <SectionHeader index="02" eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
 
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+      <!-- Núcleo del perfil: lo primero que se lee, en el color primario -->
+      <BentoCell class="p-6 md:col-span-2 lg:col-span-6" style="--reveal-i: 0">
+        <div class="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8">
+          <div class="flex shrink-0 items-center gap-3">
+            <span class="flex size-9 items-center justify-center rounded-md border border-primary/25 bg-primary/10 text-primary">
+              <Sparkles class="size-[18px]" stroke-width={1.5} />
+            </span>
+            <h3 class="text-ui font-semibold text-fg">{t.core}</h3>
+          </div>
+          <ul class="flex flex-wrap gap-2">
+            {CORE_SKILLS.map((item) => (
+              <li class="rounded-sm border border-primary/25 bg-primary/10 px-3 py-2 font-mono text-sm font-medium text-primary">{item}</li>
+            ))}
+          </ul>
+        </div>
+      </BentoCell>
+
       {SKILLS.map((group, i) => {
         const Icon = icons[group.id];
         return (
@@ -27,7 +44,7 @@ const icons = { frontend: LayoutTemplate, backend: Server, cloud: Cloud, data: D
             </div>
             <ul class="relative mt-5 flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <li class="rounded-sm border border-line bg-raised px-2.5 py-1.5 font-mono text-xs text-fg-body">{item}</li>
+                <li class="rounded-sm border border-line bg-raised px-2.5 py-1.5 font-mono text-xs text-fg-muted">{item}</li>
               ))}
             </ul>
           </BentoCell>

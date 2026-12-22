@@ -13,7 +13,7 @@
 - **Ya no es una web de servicios freelance.** Desaparecen las plazas por trimestre, los precios, la llamada de diagnóstico, la propuesta cerrada, el SEO local de servicios y el JSON-LD `ProfessionalService`.
 
 ### Estado (22 dic 2026)
-La remodelación a portfolio de empleo está **implementada** (I1–I9): inglés en `/` y español en `/es/`, redirecciones de las URLs antiguas, home `Hero → Work → Websites → Skills → About → Contact`, casos de estudio en `/work/<slug>/`, `/work/`, privacidad en los dos idiomas, email protegido y **sin foto** (decisión de Noel: perfil más genérico; el Hero usa la tarjeta `ProfileCard`, un "archivo de configuración" con el perfil). Los 10 proyectos recopilados están publicados (`draft: false`) desde el 22 dic 2026. Lo que queda es **contenido**: más proyectos y elegir los destacados.
+La remodelación a portfolio de empleo está **implementada** (I1–I9): inglés en `/` y español en `/es/`, redirecciones de las URLs antiguas, home `Hero → Work → Skills → Websites → About → Contact`, casos de estudio en `/work/<slug>/`, `/work/`, privacidad en los dos idiomas, email protegido y **sin foto** (decisión de Noel: perfil más genérico; el Hero usa la tarjeta `ProfileCard`, un "archivo de configuración" con el perfil). Los 10 proyectos recopilados están publicados (`draft: false`) desde el 22 dic 2026. Lo que queda es **contenido**: más proyectos y elegir los destacados.
 
 ### Stack y despliegue
 - **Stack:** Astro 5 (salida estática) + Tailwind CSS v4 (plugin de Vite, sin `tailwind.config.js`). Fuentes Inter y JetBrains Mono en versión variable (`@fontsource-variable/*`). Iconos con `lucide-astro`. No hay React ni islas: el JS de cliente son cuatro scripts pequeños incrustados (entradas `[data-reveal]`, spotlight de `BentoCell`, `EmailLink` y el cierre del menú móvil de la `Navbar`, que es un `<details>` y funciona sin JS).
@@ -211,8 +211,8 @@ Los 4 proyectos del sitio anterior (Music ERP, AI BI, Match-Booker, Musicadders)
 ```
 /                      Home (EN)
 ├── #work              Proyectos destacados
-├── #websites          Webs diseñadas y desarrolladas
 ├── #skills            Stack
+├── #websites          Webs diseñadas y desarrolladas
 ├── #about             Sobre mí
 └── #contact           Contacto
 /work/                 Todos los proyectos
@@ -221,7 +221,7 @@ Los 4 proyectos del sitio anterior (Music ERP, AI BI, Match-Booker, Musicadders)
 /es/…                  Réplica en español
 ```
 
-### 3.2 Home: `Hero → Selected work → Websites → Skills → About → Contact`
+### 3.2 Home: `Hero → Selected work → Skills → Websites → About → Contact`
 La prueba (los proyectos) va antes que la biografía. No hay sección de experiencia: la empresa, el rol y el año van en cada proyecto.
 
 **Dos niveles de trabajo** (decisión de Noel): los **proyectos grandes** (aplicaciones, arquitectura, cloud; todos de 2025 en adelante, salvo E-Tech en 2024) tienen card y caso de estudio. Las **webs** que diseñó y desarrolló antes, en su etapa de webs, van en una sección aparte y más compacta: captura, nombre, tipo, una línea, stack y enlace externo, sin caso de estudio.
@@ -230,14 +230,14 @@ La prueba (los proyectos) va antes que la biografía. No hay sección de experie
 |---|---|
 | **Hero** | Nombre, titular "Full-stack Engineer · Cloud & Applied AI", la frase de valor (1.1), badge `● Open to full-time roles · Remote / Valencia` (según `OPEN_TO`), CTAs `View projects` (primario, ancla a `#work`) + `Email me` (secundario, `mailto:`), enlaces a LinkedIn y GitHub. A la derecha, una card de perfil con foto, ubicación, idiomas y el stack principal. Fondo con dot-grid y aurora; el gradiente va en una palabra del H1. |
 | **Selected work** `#work` | `// 01 — SELECTED WORK`. Grid de proyectos `featured`: portada 16:10, badge de tipo, empresa, rol y año, línea de impacto, una métrica (si está validada) y hasta 4 tecnologías. Toda la card enlaza a `/work/<slug>/`. Debajo, CTA `All projects →` hacia `/work/`. |
-| **Websites** `#websites` | `// 02 — WEBSITES`. "Websites I've designed and built". Grid compacto de la colección `sites` ([src/content/sites.json](src/content/sites.json)): captura 16:10, nombre, tipo, una línea, stack y enlace `Visit ↗`. Sin páginas de detalle. |
-| **Skills** `#skills` | `// 03 — SKILLS`. Stack agrupado: Frontend · Backend · Cloud & DevOps · Data & AI · Architecture & practices. Sin barras ni porcentajes de nivel. |
+| **Skills** `#skills` | `// 02 — SKILLS`. Primero una fila "Core stack" (`ProfileService.CORE_SKILLS`, en color primario) y después el stack agrupado: Frontend · Backend · Cloud & DevOps · Data & AI · Architecture & practices. Sin barras ni porcentajes de nivel. |
+| **Websites** `#websites` | `// 03 — WEBSITES`. "Websites I've designed and built". Rejilla compacta (`SiteCard variant="compact"`, 2 columnas en móvil y 4 en escritorio) de la colección `sites` ([src/content/sites.json](src/content/sites.json)): miniatura 16:10, tipo, nombre, `Visit ↗` y, si existe, `Case study →`. El resumen y el stack solo salen en la variante `default`. Sin páginas de detalle. |
 | **About** `#about` | `// 04 — ABOUT`. Bio corta en primera persona (3–4 frases), una caja con el lado humano (técnico de sonido: "things have to work on the night"), idiomas y formación (DAM). |
 | **Contact** `#contact` | `// 05 — CONTACT`. "Looking for a full-stack engineer? Let's talk." Email (botón principal), LinkedIn y GitHub. Disponibilidad: incorporación, modalidad y zona horaria (CET). |
 
 **Email protegido contra spam.** La dirección **nunca aparece en texto plano**, ni en el HTML generado (ni en `mailto:`, ni en el JSON-LD, ni en `llms.txt`) ni en el código del repo, que es público. Se guarda codificada (base64 de la dirección invertida) en `ProfileService.CONTACT.emailEncoded`, y el átomo `EmailLink` reconstruye el `mailto:` en el cliente al hacer clic o al enfocar el enlace. La dirección visible se inserta con JS; sin JS se muestra la versión con `[at]` y `[dot]`. Se aplica igual en Contact, Footer y privacidad.
 
-**Navbar:** logo · `Work · Websites · Skills · About` (en móvil, dentro de un menú `<details>`) · selector EN/ES · CTA `Contact`. **Hero:** línea de credibilidad (`hero.credibility`: CTO en Infinity Apps · antes en Huming Music) y fila "Worked with" (`ProfileService.WORKED_WITH`, sin clientes confidenciales); la tarjeta `ProfileCard` solo se ve en escritorio. **Cards:** muestran el rol. **Footer:** logo, titular, LinkedIn, GitHub, email, Privacy, selector de idioma y `© {year}`.
+**Navbar:** logo · `Work · Skills · Websites · About` (en móvil, dentro de un menú `<details>`) · selector EN/ES · CTA `Contact`. **Hero:** línea de credibilidad (`hero.credibility`: CTO en Infinity Apps · antes en Huming Music) y fila "Worked with" (`ProfileService.WORKED_WITH`, sin clientes confidenciales); la tarjeta `ProfileCard` solo se ve en escritorio. **Cards:** muestran el rol. **Footer:** logo, titular, LinkedIn, GitHub, email, Privacy, selector de idioma y `© {year}`.
 
 ### 3.3 Caso de estudio (`/work/<slug>/`)
 Breadcrumb → título + resumen → portada → ficha (rol, año, empresa, stack, enlaces live/repo) → cuerpo Markdown (context, challenge, approach, result) + `highlights` → métricas (`StatBlock`) → galería → navegación al proyecto siguiente y vuelta a `/work/`.

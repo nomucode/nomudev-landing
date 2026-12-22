@@ -39,6 +39,9 @@ export const HERO_METRICS: { slug: string; metric: number }[] = [
   { slug: 'comunitelia-telecom-portal', metric: 0 }, // 5.000+ líneas
 ];
 
+// Núcleo del perfil: se muestra primero en Skills, destacado. Una entrada por tecnología o práctica clave.
+export const CORE_SKILLS = ['Next.js', 'Spring Boot', 'FastAPI', 'Google Cloud', 'Hexagonal architecture · DDD', 'Vertex AI · LLMs'];
+
 export const SKILLS: SkillGroup[] = [
   { id: 'frontend', items: ['Next.js', 'React', 'Vue.js', 'TypeScript', 'Tailwind CSS'] },
   { id: 'backend', items: ['Python', 'FastAPI', 'Java', 'Spring Boot', 'REST APIs', 'Async queues'] },

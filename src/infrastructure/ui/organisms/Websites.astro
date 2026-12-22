@@ -12,16 +12,17 @@ const sites = await ProjectService.getSites(lang);
 
 <section id="websites" class="section-y scroll-mt-16">
   <div class="container-page">
-    <SectionHeader index="02" eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+    <SectionHeader index="03" eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
 
-    <!-- 6 columnas en escritorio: las 4 primeras webs ocupan media fila y el resto, un tercio -->
-    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+    <!-- Rejilla compacta: las webs son trabajo secundario frente a los proyectos -->
+    <div class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
       {sites.map(({ site, cover }, i) => (
         <SiteCard
           site={site}
           cover={cover}
-          revealIndex={i % 3}
-          class={`${i < 4 ? 'lg:col-span-3' : 'lg:col-span-2'} ${i === sites.length - 1 && sites.length % 2 === 1 ? 'md:col-span-2 lg:col-span-2' : ''}`}
+          variant="compact"
+          revealIndex={i % 4}
+          class={i === sites.length - 1 && sites.length % 2 === 1 ? 'col-span-2 lg:col-span-1' : undefined}
         />
       ))}
     </div>

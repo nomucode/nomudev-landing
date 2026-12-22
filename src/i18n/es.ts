@@ -95,6 +95,7 @@ export const es: Dict = {
     eyebrow: 'Stack',
     title: 'Las tecnologías con las que trabajo.',
     lead: 'Agrupadas según dónde encajan en un producto. Todas las he usado en proyectos reales.',
+    core: 'Stack principal',
     groups: {
       frontend: 'Frontend',
       backend: 'Backend',
