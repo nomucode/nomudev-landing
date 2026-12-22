@@ -13,7 +13,7 @@
 - **Ya no es una web de servicios freelance.** Desaparecen las plazas por trimestre, los precios, la llamada de diagnóstico, la propuesta cerrada, el SEO local de servicios y el JSON-LD `ProfessionalService`.
 
 ### Estado (22 dic 2026)
-La remodelación a portfolio de empleo está **implementada** (I1–I9): inglés en `/` y español en `/es/`, redirecciones de las URLs antiguas, home `Hero → Work → Websites → Skills → About → Contact`, casos de estudio en `/work/<slug>/`, `/work/`, privacidad en los dos idiomas, email protegido y **sin foto** (decisión de Noel: perfil más genérico; el Hero usa la tarjeta `ProfileCard`, un "archivo de configuración" con el perfil). Lo que queda es **contenido**: más proyectos y publicar los borradores.
+La remodelación a portfolio de empleo está **implementada** (I1–I9): inglés en `/` y español en `/es/`, redirecciones de las URLs antiguas, home `Hero → Work → Websites → Skills → About → Contact`, casos de estudio en `/work/<slug>/`, `/work/`, privacidad en los dos idiomas, email protegido y **sin foto** (decisión de Noel: perfil más genérico; el Hero usa la tarjeta `ProfileCard`, un "archivo de configuración" con el perfil). Los 7 proyectos recopilados están publicados (`draft: false`) desde el 22 dic 2026. Lo que queda es **contenido**: más proyectos y elegir los destacados.
 
 ### Stack y despliegue
 - **Stack:** Astro 5 (salida estática) + Tailwind CSS v4 (plugin de Vite, sin `tailwind.config.js`). Fuentes Inter y JetBrains Mono en versión variable (`@fontsource-variable/*`). Iconos con `lucide-astro`. No hay React ni islas: el JS de cliente son tres scripts pequeños incrustados (entradas `[data-reveal]`, spotlight de `BentoCell` y `EmailLink`).
@@ -99,7 +99,7 @@ Todo dato biográfico del sitio sale de esta tabla. Si no aparece aquí, no se p
 | Ene 2025 – Dic 2025 | **Fullstack Developer · Cloud & DevOps Specialist** | Huming Music S.L. | Migró un ERP monolítico en JS a Next.js. Construyó con Spring Boot la orquestación de datos musicales masivos (Spotify, Soundcharts), conectada a Vertex AI para automatizar insights y consultoría estratégica. |
 | Ene 2024 – Ene 2025 | **Backend Developer** | Infinity Apps | Diseñó y desarrolló el frontend de una app de gestión de catálogo musical. Integró varias APIs (Spotify) y colas asíncronas para la importación y el registro de singles y álbumes. |
 | Abr 2021 – Dic 2023 | Otras experiencias | — | Hostelería, imagen y sonido. (No se publica en la web.) |
-| 2026 | `[[PENDIENTE]]` | — | `[[PENDIENTE: qué ha hecho en 2026]]` |
+| 2026 | **CTO** | Infinity Apps | Plataforma de anotación para IA médica (confidencial) y central de compras de ECO-ONE (ver proyectos `medical-ai-annotation-platform` y `eco-one-central-compras`). `[[PENDIENTE: resto de 2026]]` |
 
 **Lado humano** (para About, con moderación): técnico de sonido (FOH) e iluminación en proyectos solidarios de la Comunidad Valenciana; miembro de la junta directiva de la asociación Ribarock; músico en la banda Vanity Flair; fotografía, diseño gráfico y producción musical. Soft skills: comunicación, negociación, resolución de conflictos, aprendizaje rápido.
 
@@ -109,7 +109,7 @@ Todo dato biográfico del sitio sale de esta tabla. Si no aparece aquí, no se p
 
 **Datos que se publican hoy sin validar** (resolver antes del lanzamiento):
 - Métricas de proyectos `-50%` de código, `<50ms` de sincronización y `3x` de eficiencia: `[[PENDIENTE: validar]]`.
-- Proyectos Match-Booker y Musicadders: no aparecen en el CV. `[[PENDIENTE: confirmar empresa, rol y año]]`.
+- Match-Booker (Huming, 2025) y Musicadders (vía Huming, 2025): confirmados por Noel, ver tabla de la sección 2.2.
 
 ### 1.1 Posicionamiento
 
@@ -184,12 +184,22 @@ El cuerpo sigue esta plantilla: **Context → The challenge → The approach** (
 
 | Slug | Empresa | Estado | Pendiente |
 |---|---|---|---|
-| `etech-yachting-ams` | E-Tech Yachting (vía Infinity Apps), 2024 | Borrador con datos validados | Visto bueno del texto; capturas (opcional) |
-| `ticketing-platform-recovery` | **Confidencial** (ticketera de Valencia, vía Huming Music), 2025 | Borrador con datos validados | Visto bueno del texto |
+| `etech-yachting-ams` | E-Tech Yachting (vía Infinity Apps), 2024 | **Publicado** (22 dic 2026), datos validados | Visto bueno del texto (portada: captura de BLUEWAVE) |
+| `ticketing-platform-recovery` | **Confidencial** (ticketera de Valencia, vía Huming Music), 2025 | **Publicado** (22 dic 2026), datos validados | Visto bueno del texto |
+| `huming-match-booker` | Huming Music, 2025 | **Publicado** (22 dic 2026), datos validados | Visto bueno del texto |
+| `huming-erp` | Huming Music, 2025 | **Publicado** (22 dic 2026), datos validados (Tech Lead de 4, Next.js + Spring Boot/Vertex AI, GCP prod/pre/test; Martina no es suya; portada genérica de huming.pro) | Si la -50 % de código es real; visto bueno del texto |
+| `huming-artists-marketplace` | Huming Music, 2025 (artists.huming.pro) | **Publicado** (22 dic 2026), datos validados (Tech Lead de 4; Laravel → Next.js, Firebase → MongoDB, SendGrid, GCP; +30 %/+40 % bolos; 24 artistas contados en la web el 22-12-2026) | Visto bueno del texto ("top 50 startups españolas más innovadoras 2026", revista Emprendedores, confirmado por Noel) |
+| `musicadders-workstation` | Musicadders (vía Huming Music), 2025 | **Publicado** (22 dic 2026), datos validados (Frontend Lead + infra frontend en Azure; Next.js; backend .NET de otro equipo; 3–7 días → 1 h; 50+ sellos, 500+ artistas) | Detalle del registrador de canciones; visto bueno del texto |
+| `eco-one-central-compras` | ECO-ONE (vía Infinity Apps), 2026 | **Publicado** (22 dic 2026), datos validados (solo, de cero a producción; Shopify API + Supabase; 500+ hoteles; enlazado desde la web ECO-ONE) | Framework del frontend; qué significa "1 mes" (¿duración?); visto bueno del texto |
+| `medical-ai-annotation-platform` | **Confidencial** (empresa de IA del sector salud, vía Infinity Apps como CTO), 2026 | **Publicado** (22 dic 2026), datos validados (+500 % eficiencia del ciclo; pipelines de golden datasets; **nunca mencionar "slides" ni "parches"**) | Visto bueno del texto |
+| `odoo-partner-implementations` | Oscar Mobility + 10+ empresas (partner Odoo vía Infinity Apps), 2026 | **Publicado** (22 dic 2026), datos validados (consultor funcional/técnico y jefe de proyecto, equipo de 3; 10+ empresas, hasta 500 empleados; Odoo 19/20, Community/Enterprise, Odoo.sh/on-premise) | Qué se hizo en Oscar (módulos, integraciones). Oscar se puede nombrar (cliente de Infinity Apps); portada: captura de oscar.nl |
+| `comunitelia-telecom-portal` | Comunitelia (vía Infinity Apps como CTO), 2026 | Borrador con datos validados (solo, desde cero; Next.js + arquitectura hexagonal sobre la API SOAP de Aire Networks; 5.000+ líneas, 300 empresas; el "Acceso área clientes" de su web **no** es este portal, sin enlace live) | Visto bueno del texto |
+
+**Destacados:** decisión de Noel (22 dic 2026): cuando estén todos los proyectos se eligen los mejores para `featured` (la home muestra los destacados; el resto queda en `/work/`). Hasta entonces todos llevan `featured: true`.
 
 **Confidencialidad:** si Noel pide que un cliente no se nombre, su nombre no aparece en ningún archivo del repo (ni en el slug, ni en el texto, ni en esta tabla, ni en los commits). Se describe por sector y ciudad y `company` empieza por "Confidential".
 
-**Webs** (colección `sites`, un único JSON con el copy en los dos idiomas; las capturas, 1440×900, están en `src/assets/sites/`): Ribarock, Eventos Skuby, Triz Jordán, Consultoría Quintaesencia, InfinityApps · Odoo, ECO-ONE y AMEV. Noel hizo el **diseño y el desarrollo completos** de las siete, así que la sección puede decir "designed and built end to end". **Sin año por web**: la sección no lleva fechas, porque odoo.infinityapps.es es de su etapa en Infinity Apps (2024) y las demás no tienen una fecha validada. En **ECO-ONE**, la parte que hizo de su web se contará en detalle en un caso de estudio propio; cuando exista, se rellena el campo `project` de la web con ese slug y la card enlaza al caso. En **Ribarock** se menciona que forma parte de la junta (validado). Las capturas se rehacen con Chrome sin interfaz, esperando a que terminen las animaciones y rechazando el banner de cookies.
+**Webs** (colección `sites`, un único JSON con el copy en los dos idiomas; las capturas, 1440×900, están en `src/assets/sites/`): Ribarock, Eventos Skuby, Triz Jordán, Consultoría Quintaesencia, InfinityApps · Odoo, ECO-ONE y AMEV. Noel hizo el **diseño y el desarrollo completos** de las siete, así que la sección puede decir "designed and built end to end". **Sin año por web**: la sección no lleva fechas, porque odoo.infinityapps.es es de su etapa en Infinity Apps (2024) y las demás no tienen una fecha validada. En **ECO-ONE**, la card enlaza al caso `eco-one-central-compras` (campo `project`; el enlace solo aparece cuando el caso está publicado). En **Ribarock** se menciona que forma parte de la junta (validado). Las capturas se rehacen con Chrome sin interfaz, esperando a que terminen las animaciones y rechazando el banner de cookies.
 
 Los 4 proyectos del sitio anterior (Music ERP, AI BI, Match-Booker, Musicadders) solo se migran si Noel los vuelve a contar con detalle.
 

@@ -22,7 +22,7 @@ metrics:
     label: developers led
 featured: true
 order: 20
-draft: true
+draft: false
 ---
 
 ## Context

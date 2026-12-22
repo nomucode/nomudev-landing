@@ -57,6 +57,7 @@
     "url": "https://odoo.infinityapps.es/",
     "cover": "../assets/sites/infinityapps-odoo.jpg",
     "stack": ["Next.js", "React"],
+    "project": "odoo-partner-implementations",
     "order": 50,
     "kind": { "en": "Landing page", "es": "Landing page" },
     "summary": {
@@ -70,6 +71,7 @@
     "url": "https://eco-one.es/",
     "cover": "../assets/sites/eco-one.jpg",
     "stack": ["WordPress", "Elementor"],
+    "project": "eco-one-central-compras",
     "order": 60,
     "kind": { "en": "Corporate site", "es": "Web corporativa" },
     "summary": {

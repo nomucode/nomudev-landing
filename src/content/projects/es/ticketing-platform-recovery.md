@@ -22,7 +22,7 @@ metrics:
     label: desarrolladores a mi cargo
 featured: true
 order: 20
-draft: true
+draft: false
 ---
 
 ## Contexto

@@ -19,9 +19,10 @@ metrics:
     label: to adapt the AMS to a new yacht
   - value: "-60%"
     label: code
+cover: ../../../assets/projects/etech-yachting-ams/bluewave-ams.jpg
 featured: true
 order: 10
-draft: true
+draft: false
 ---
 
 ## Context
