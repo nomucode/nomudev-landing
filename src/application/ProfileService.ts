@@ -28,6 +28,17 @@ export const PROFILE = {
 };
 
 // Stack agrupado (los nombres de las tecnologías no se traducen; las etiquetas de grupo, en i18n)
+// Empresas y clientes con los que ha trabajado (fila "Worked with" del Hero). Sin clientes confidenciales.
+export const WORKED_WITH = ['Huming Music', 'Musicadders', 'ECO-ONE', 'Oscar Mobility', 'Comunitelia', 'E-Tech Yachting'];
+
+// Cifras del Hero, elegidas a mano (deben existir como métricas validadas en el proyecto).
+// `metric` es el índice dentro de `metrics` del proyecto.
+export const HERO_METRICS: { slug: string; metric: number }[] = [
+  { slug: 'eco-one-central-compras', metric: 1 }, // 3 semanas de cero a producción
+  { slug: 'musicadders-workstation', metric: 0 }, // 1 h (antes 3–7 días)
+  { slug: 'comunitelia-telecom-portal', metric: 0 }, // 5.000+ líneas
+];
+
 export const SKILLS: SkillGroup[] = [
   { id: 'frontend', items: ['Next.js', 'React', 'Vue.js', 'TypeScript', 'Tailwind CSS'] },
   { id: 'backend', items: ['Python', 'FastAPI', 'Java', 'Spring Boot', 'REST APIs', 'Async queues'] },

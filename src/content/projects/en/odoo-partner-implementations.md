@@ -15,6 +15,7 @@ highlights:
   - Functional and technical consultant and project manager, leading a team of 3
   - Custom modules and standard connectors on Community, Enterprise, Odoo.sh and on-premise
 cover: ../../../assets/projects/odoo-partner-implementations/oscar.jpg
+coverKind: website
 metrics:
   - value: "10+"
     label: companies running on Odoo
@@ -22,7 +23,7 @@ metrics:
     label: employees at the largest client
   - value: "3"
     label: people in the team I led
-featured: true
+featured: false
 order: 9
 draft: false
 links:

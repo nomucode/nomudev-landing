@@ -15,6 +15,7 @@ highlights:
   - Consultor funcional y técnico y jefe de proyecto, al frente de un equipo de 3
   - Módulos a medida y conectores estándar en Community, Enterprise, Odoo.sh y on-premise
 cover: ../../../assets/projects/odoo-partner-implementations/oscar.jpg
+coverKind: website
 metrics:
   - value: "10+"
     label: empresas funcionando con Odoo
@@ -22,7 +23,7 @@ metrics:
     label: empleados en el cliente más grande
   - value: "3"
     label: personas en el equipo que dirigí
-featured: true
+featured: false
 order: 9
 draft: false
 links:

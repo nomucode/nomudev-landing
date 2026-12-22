@@ -3,7 +3,7 @@ title: Rebuilding a ticketing platform from zero infrastructure
 lang: en
 type: cloud
 summary: Rebuilt a ticketing startup that had lost its entire infrastructure. Azure to GCP, 3 environments in 1 week, fully live in 4.
-company: Confidential · Ticketing startup (Valencia)
+company: Confidential · Ticketing startup
 engagement: Through Huming Music, as part of integrations between Lanzadera startups
 year: 2025
 role: Tech Lead · Cloud & DevOps
@@ -20,7 +20,7 @@ metrics:
     label: from nothing to fully operational
   - value: "4"
     label: developers led
-featured: true
+featured: false
 order: 20
 draft: false
 ---

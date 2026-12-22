@@ -20,7 +20,7 @@ metrics:
   - value: "-60%"
     label: code
 cover: ../../../assets/projects/etech-yachting-ams/bluewave-ams.jpg
-featured: true
+featured: false
 order: 10
 draft: false
 ---

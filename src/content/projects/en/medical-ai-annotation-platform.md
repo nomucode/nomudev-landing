@@ -3,7 +3,7 @@ title: An annotation platform to train medical AI with doctors in the loop
 lang: en
 type: ai
 summary: Turned a bare-bones annotation tool into a platform where doctors annotate oncology images and the AI team trains on validated data.
-company: Confidential · Healthcare AI company
+company: Confidential · Healthcare AI
 engagement: Through Infinity Apps, as CTO
 year: 2026
 role: CTO · Lead Engineer

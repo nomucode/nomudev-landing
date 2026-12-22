@@ -15,6 +15,7 @@ highlights:
   - Traffic, call records and security audits in one place
   - Built solo from scratch, with hexagonal architecture wrapping the Aire Networks SOAP API
 cover: ../../../assets/projects/comunitelia-telecom-portal/comunitelia.jpg
+coverKind: website
 metrics:
   - value: "5,000+"
     label: mobile lines managed

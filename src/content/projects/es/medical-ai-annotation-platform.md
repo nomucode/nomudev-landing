@@ -3,7 +3,7 @@ title: Una plataforma de anotación para entrenar IA médica con los médicos de
 lang: es
 type: ai
 summary: Convertí una herramienta de anotación mínima en una plataforma donde los médicos anotan imágenes oncológicas y la IA aprende de ellas.
-company: Confidencial · Empresa de IA del sector salud
+company: Confidencial · IA sanitaria
 engagement: A través de Infinity Apps, como CTO
 year: 2026
 role: CTO · Ingeniero principal

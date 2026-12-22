@@ -5,9 +5,9 @@ type: erp
 summary: Diseñé desde cero una central de compras sobre Shopify y Supabase, con pedidos, facturas, incidencias y métricas para 500+ hoteles.
 company: ECO-ONE
 companyUrl: https://eco-one.es
-engagement: A través de Infinity Apps
+engagement: A través de Infinity Apps, como CTO
 year: 2026
-role: Desarrollador full-stack
+role: CTO · Desarrollador full-stack
 stack: [Next.js, Shopify API, Supabase, PostgreSQL, ERP, Dashboards]
 highlights:
   - Diseñada, desarrollada y puesta en marcha desde cero, yo solo, en 3 semanas
@@ -15,13 +15,14 @@ highlights:
   - Los hoteles combinan productos de ECO-ONE y externos en un mismo carrito de Shopify
   - Pedidos, facturas, incidencias y métricas en el área privada de cada hotel
 cover: ../../../assets/projects/eco-one-central-compras/central-compras.jpg
+coverKind: website
 metrics:
   - value: "500+"
     label: hoteles la usan a diario
   - value: "3 semanas"
     label: de cero a producción, yo solo
 featured: true
-order: 4
+order: 1
 draft: false
 links:
   live: https://onecentraldecompras.es

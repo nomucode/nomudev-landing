@@ -19,7 +19,7 @@ metrics:
     label: más bolos para los artistas (+30 % en los tres primeros meses)
   - value: "24"
     label: artistas con dosier público
-featured: true
+featured: false
 order: 7
 draft: false
 links:

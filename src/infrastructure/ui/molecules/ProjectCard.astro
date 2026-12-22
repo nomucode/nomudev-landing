@@ -1,5 +1,6 @@
 ---
 // Card de proyecto: portada, tipo, empresa · año, título, resumen, stack. Toda la card enlaza al caso de estudio.
+// variant="feature": versión grande para el primer destacado (en lg, portada a la izquierda y texto a la derecha).
 import type { ImageMetadata } from 'astro';
 import type { Project } from '../../../domain/models';
 import Badge from '../atoms/Badge.astro';
@@ -11,25 +12,32 @@ interface Props {
   cover?: ImageMetadata;
   headingLevel?: 2 | 3;
   revealIndex?: number;
+  variant?: 'default' | 'feature';
   class?: string;
 }
 
-const { project, cover, headingLevel = 3, revealIndex = 0, class: className } = Astro.props;
+const { project, cover, headingLevel = 3, revealIndex = 0, variant = 'default', class: className } = Astro.props;
+const feature = variant === 'feature';
 const t = useTranslations(getLang(Astro.currentLocale));
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
 <article
-  class={['bento-cell group flex flex-col', className].filter(Boolean).join(' ')}
+  class={['bento-cell group flex flex-col', feature && 'lg:grid lg:grid-cols-12', className].filter(Boolean).join(' ')}
   style={`--cat: ${project.color}; --reveal-i: ${revealIndex}`}
   data-reveal
 >
   <!-- Línea de acento superior en el color del tipo -->
   <div class="absolute inset-x-0 top-0 z-10 h-px bg-linear-to-r from-transparent via-(--cat) to-transparent opacity-0 transition-opacity duration-(--duration-base) group-hover:opacity-100"></div>
 
-  <ProjectCover project={project} cover={cover} class="aspect-16/10" />
+  <ProjectCover
+    project={project}
+    cover={cover}
+    size={feature ? 'hero' : 'card'}
+    class={feature ? 'aspect-16/10 lg:col-span-7 lg:aspect-auto lg:min-h-96 lg:border-r lg:border-b-0' : 'aspect-16/10'}
+  />
 
-  <div class="relative flex flex-1 flex-col p-6 sm:p-8">
+  <div class={['relative flex flex-1 flex-col p-6 sm:p-8', feature && 'lg:col-span-5 lg:justify-center lg:p-10'].filter(Boolean).join(' ')}>
     <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
       <span class="inline-flex items-center gap-2 font-mono text-eyebrow uppercase text-(--cat)">
         <span class="size-1.5 rounded-full bg-(--cat)" aria-hidden="true"></span>
@@ -39,12 +47,13 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
       {project.draft && <Badge tone="primary">{t.work.draft}</Badge>}
     </div>
 
-    <Heading class="mt-4 text-h3 font-semibold">
+    <Heading class={['mt-4 font-semibold', feature ? 'text-title' : 'text-h3'].join(' ')}>
       <!-- El enlace cubre toda la card (pseudo-elemento) -->
       <a href={project.href} class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
         {project.title}
       </a>
     </Heading>
+    <p class="mt-2 text-ui font-medium text-fg-body">{project.role}</p>
     <p class="mt-3 text-fg-muted">{project.summary}</p>
 
     <ul class="mt-6 flex flex-wrap gap-2" aria-label={t.caseStudy.stack}>

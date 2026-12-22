@@ -15,15 +15,16 @@ highlights:
   - Una app de registro de canciones para los lanzamientos, dentro de la misma Workstation
   - Migraciones de catálogo de 3–7 días de trabajo a una hora
 cover: ../../../assets/projects/musicadders/landing.jpg
+coverKind: website
 metrics:
-  - value: "3–7 días → 1 h"
-    label: para migrar el catálogo de un artista
+  - value: "1 h"
+    label: para migrar el catálogo de un artista, antes 3–7 días
   - value: "50+"
     label: sellos migrados
   - value: "500+"
     label: artistas distintos importados
 featured: true
-order: 8
+order: 4
 draft: false
 links:
   live: https://www.musicadders.com

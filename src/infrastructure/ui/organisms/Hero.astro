@@ -4,14 +4,14 @@ import Button from '../atoms/Button.astro';
 import Badge from '../atoms/Badge.astro';
 import StatusDot from '../atoms/StatusDot.astro';
 import ProfileCard from '../molecules/ProfileCard.astro';
-import { CONTACT } from '../../../application/ProfileService';
+import { CONTACT, WORKED_WITH } from '../../../application/ProfileService';
 import { ProjectService } from '../../../application/ProjectService';
 import { getLang, useTranslations } from '../../../i18n';
 
 const lang = getLang(Astro.currentLocale);
 const dict = useTranslations(lang);
 const t = dict.hero;
-const proof = (await ProjectService.getHighlightMetrics(lang)).slice(0, 3);
+const proof = await ProjectService.getHeroMetrics(lang);
 const iconLink = 'inline-flex size-11 items-center justify-center rounded-md border border-line text-fg-muted transition-colors hover:border-line-strong hover:text-fg';
 ---
 
@@ -33,6 +33,10 @@ const iconLink = 'inline-flex size-11 items-center justify-center rounded-md bor
       </h1>
 
       <p class="hero-in mt-6 max-w-[60ch] text-lead text-fg-muted" style="--i: 2">{t.lead}</p>
+      <p class="hero-in mt-5 inline-flex items-center gap-2.5 text-ui font-medium text-fg" style="--i: 2">
+        <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+        {t.credibility}
+      </p>
 
       <div class="hero-in mt-10 flex flex-wrap items-center gap-3" style="--i: 3">
         <Button href="#work" size="lg">
@@ -49,7 +53,8 @@ const iconLink = 'inline-flex size-11 items-center justify-center rounded-md bor
       </div>
     </div>
 
-    <div class="hero-in lg:col-span-5" style="--i: 3">
+    <!-- En móvil se oculta: las cifras suben justo después de los CTA -->
+    <div class="hero-in hidden lg:col-span-5 lg:block" style="--i: 3">
       <ProfileCard />
     </div>
   </div>
@@ -60,7 +65,7 @@ const iconLink = 'inline-flex size-11 items-center justify-center rounded-md bor
       <p class="font-mono text-eyebrow uppercase text-fg-subtle">{t.proofLabel}</p>
       <dl class={`mt-4 grid gap-px overflow-hidden rounded-lg border border-line bg-line ${proof.length === 3 ? 'sm:grid-cols-3' : proof.length === 2 ? 'sm:grid-cols-2' : ''}`}>
         {proof.map((item) => (
-          <a href={item.href} class="group flex flex-col-reverse bg-canvas p-5 transition-colors hover:bg-surface sm:p-6">
+          <a href={item.href} class="group flex flex-col-reverse justify-end bg-canvas p-5 transition-colors hover:bg-surface sm:p-6">
             <dt class="mt-2 text-sm text-fg-muted">
               {item.label}
               <span class="block font-mono text-xs text-fg-subtle transition-colors group-hover:text-primary">{item.project} →</span>
@@ -69,6 +74,10 @@ const iconLink = 'inline-flex size-11 items-center justify-center rounded-md bor
           </a>
         ))}
       </dl>
+      <p class="mt-6 font-mono text-xs text-fg-subtle">
+        <span class="uppercase">{t.workedWith}:</span>
+        <span class="text-fg-muted">{WORKED_WITH.join(' · ')}</span>
+      </p>
     </div>
   )}
 </section>

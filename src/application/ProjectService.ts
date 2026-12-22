@@ -3,6 +3,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Project, ProjectType, Site } from '../domain/models';
 import { localizePath, type Lang } from '../i18n';
+import { HERO_METRICS } from './ProfileService';
 
 // Color de cada tipo de proyecto (tokens de categoría de theme.css)
 const TYPE_COLOR: Record<ProjectType, string> = {
@@ -41,6 +42,7 @@ const toProject = (entry: ProjectEntry): Project => {
     stack: d.stack,
     highlights: d.highlights,
     metrics: d.metrics,
+    coverKind: d.coverKind,
     featured: d.featured,
     draft: d.draft,
     href: localizePath(`/work/${slug}/`, d.lang),
@@ -78,6 +80,19 @@ export class ProjectService {
     return (await this.getFeatured(lang))
       .filter((project) => project.metrics.length > 0)
       .map((project) => ({ ...project.metrics[0], href: project.href, project: project.title }));
+  }
+
+  // Cifras del Hero: las elegidas en HERO_METRICS; si alguna no existe, se completa con getHighlightMetrics
+  static async getHeroMetrics(lang: Lang, count = 3) {
+    const all = await this.getAll(lang);
+    const picked = HERO_METRICS.flatMap(({ slug, metric }) => {
+      const project = all.find((p) => p.slug === slug);
+      const m = project?.metrics[metric];
+      return project && m ? [{ ...m, href: project.href, project: project.title }] : [];
+    });
+    if (picked.length >= count) return picked.slice(0, count);
+    const rest = (await this.getHighlightMetrics(lang)).filter((m) => !picked.some((p) => p.href === m.href));
+    return [...picked, ...rest].slice(0, count);
   }
 
   static async getSites(lang: Lang): Promise<{ site: Site; cover: CollectionEntry<'sites'>['data']['cover'] }[]> {

@@ -22,6 +22,7 @@ export const en = {
     breadcrumb: 'Breadcrumb',
   },
   nav: {
+    menu: 'Menu',
     work: 'Work',
     websites: 'Websites',
     skills: 'Skills',
@@ -37,7 +38,9 @@ export const en = {
     h1Before: 'I build software ',
     h1Gradient: 'end to end',
     h1After: ', from the interface to the cloud.',
-    lead: 'Next.js and Vue on the front, FastAPI and Spring Boot behind, deployed on Google Cloud, with AI where it actually helps. I re-architect legacy systems, rebuild infrastructure from zero and lead small teams through it.',
+    lead: 'Next.js and Vue on the front, FastAPI and Spring Boot behind, deployed on Google Cloud, with AI where it actually helps. I re-architect legacy systems, rebuild infrastructure from zero and lead the teams that build them.',
+    credibility: 'Currently CTO at Infinity Apps · previously at Huming Music',
+    workedWith: 'Worked with',
     ctaPrimary: 'See my work',
     ctaSecondary: 'Get in touch',
     proofLabel: 'Recent results',
@@ -66,12 +69,17 @@ export const en = {
     landing: 'Landing',
     desktop: 'Desktop',
   },
+  projectCover: {
+    product: 'Product',
+    website: 'Company website',
+  },
   work: {
     eyebrow: 'Selected work',
     title: "Problems I've solved in production.",
     lead: 'Concrete situations: what was broken, what I did and what changed. Numbers only where they are real.',
     readCase: 'Read the case study',
     allProjects: 'All projects',
+    allProjectsCount: (n: number) => `See all ${n} projects`,
     empty: 'New case studies are on the way.',
     draft: 'Draft',
   },
@@ -136,6 +144,8 @@ export const en = {
     websitesCta: "See the websites I've designed and built",
   },
   caseStudy: {
+    coverAlt: (kind: 'product' | 'website', title: string, company: string) =>
+      kind === 'website' ? `Screenshot of the ${company} website` : `Screenshot of ${title}`,
     home: 'Home',
     work: 'Work',
     role: 'Role',

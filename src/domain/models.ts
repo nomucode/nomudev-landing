@@ -22,6 +22,7 @@ export interface Project {
   stack: string[];
   highlights: string[];
   metrics: ProjectMetric[];
+  coverKind: 'product' | 'website';
   featured: boolean;
   draft: boolean;
   href: string; // ruta localizada del caso de estudio

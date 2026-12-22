@@ -15,6 +15,7 @@ highlights:
   - Tráfico, registro de llamadas y auditorías de seguridad en un solo sitio
   - Desarrollado yo solo desde cero, con arquitectura hexagonal sobre la API SOAP de Aire Networks
 cover: ../../../assets/projects/comunitelia-telecom-portal/comunitelia.jpg
+coverKind: website
 metrics:
   - value: "5.000+"
     label: líneas móviles gestionadas

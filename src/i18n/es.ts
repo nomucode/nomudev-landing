@@ -22,6 +22,7 @@ export const es: Dict = {
     breadcrumb: 'Ruta de navegación',
   },
   nav: {
+    menu: 'Menú',
     work: 'Proyectos',
     websites: 'Webs',
     skills: 'Stack',
@@ -37,7 +38,9 @@ export const es: Dict = {
     h1Before: 'Construyo software ',
     h1Gradient: 'de principio a fin',
     h1After: ', de la interfaz a la nube.',
-    lead: 'Next.js y Vue en el frontend, FastAPI y Spring Boot detrás, desplegado en Google Cloud y con IA donde de verdad aporta. Rediseño sistemas heredados, levanto infraestructura desde cero y guío a equipos pequeños en el proceso.',
+    lead: 'Next.js y Vue en el frontend, FastAPI y Spring Boot detrás, desplegado en Google Cloud y con IA donde de verdad aporta. Rediseño sistemas heredados, levanto infraestructura desde cero y dirijo a los equipos que los construyen.',
+    credibility: 'Actualmente CTO en Infinity Apps · antes en Huming Music',
+    workedWith: 'He trabajado con',
     ctaPrimary: 'Ver mis proyectos',
     ctaSecondary: 'Contactar',
     proofLabel: 'Resultados recientes',
@@ -66,12 +69,17 @@ export const es: Dict = {
     landing: 'Landing',
     desktop: 'Escritorio',
   },
+  projectCover: {
+    product: 'Producto',
+    website: 'Web de la empresa',
+  },
   work: {
     eyebrow: 'Proyectos',
     title: 'Problemas que he resuelto en producción.',
     lead: 'Situaciones concretas: qué fallaba, qué hice y qué cambió. Con cifras solo cuando son reales.',
     readCase: 'Leer el caso de estudio',
     allProjects: 'Todos los proyectos',
+    allProjectsCount: (n: number) => `Ver los ${n} proyectos`,
     empty: 'Estoy preparando nuevos casos de estudio.',
     draft: 'Borrador',
   },
@@ -136,6 +144,8 @@ export const es: Dict = {
     websitesCta: 'Ver las webs que he diseñado y desarrollado',
   },
   caseStudy: {
+    coverAlt: (kind: 'product' | 'website', title: string, company: string) =>
+      kind === 'website' ? `Captura de la web de ${company}` : `Captura de ${title}`,
     home: 'Inicio',
     work: 'Proyectos',
     role: 'Rol',

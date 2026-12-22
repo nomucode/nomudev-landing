@@ -15,15 +15,16 @@ highlights:
   - A song registration app for releases, inside the same Workstation
   - Catalogue migrations from 3–7 days of work to about one hour
 cover: ../../../assets/projects/musicadders/landing.jpg
+coverKind: website
 metrics:
-  - value: "3–7 days → 1 h"
-    label: to migrate an artist's catalogue
+  - value: "1 h"
+    label: to migrate an artist's catalogue, down from 3–7 days
   - value: "50+"
     label: labels migrated
   - value: "500+"
     label: different artists imported
 featured: true
-order: 8
+order: 4
 draft: false
 links:
   live: https://www.musicadders.com

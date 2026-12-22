@@ -19,7 +19,7 @@ metrics:
     label: more gigs for artists (+30% in the first three months)
   - value: "24"
     label: artists with a public dossier
-featured: true
+featured: false
 order: 7
 draft: false
 links:

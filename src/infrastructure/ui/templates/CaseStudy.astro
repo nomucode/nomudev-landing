@@ -78,7 +78,14 @@ const facts = [
 
       <!-- Portada -->
       <div class="mt-12 overflow-hidden rounded-xl border border-line">
-        <ProjectCover project={project} cover={entry.data.cover} size="hero" class="aspect-16/10 border-b-0 sm:aspect-21/9" />
+        <ProjectCover
+          project={project}
+          cover={entry.data.cover}
+          size="hero"
+          fit="contain"
+          alt={entry.data.cover ? t.caseStudy.coverAlt(project.coverKind, project.title, project.company) : ''}
+          class={entry.data.cover ? 'border-b-0' : 'aspect-16/10 border-b-0'}
+        />
       </div>
 
       <div class="mt-12 grid gap-12 lg:grid-cols-12">

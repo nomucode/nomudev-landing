@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../../../assets/brand/nomudev-mark.png';
+import { Menu, X } from 'lucide-astro';
 import Button from '../atoms/Button.astro';
 import { getLang, localizePath, useTranslations, type Lang } from '../../../i18n';
 
@@ -49,6 +50,54 @@ const links = [
         {otherLang}
       </a>
       <Button href={`${home}#contact`} variant="secondary" size="sm">{t.nav.contact}</Button>
+
+      <!-- Menú móvil: <details> funciona sin JS; el script solo lo cierra al elegir un enlace o con Escape -->
+      <details class="mobile-menu relative md:hidden" data-mobile-menu>
+        <summary
+          class="flex size-10 cursor-pointer list-none items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-raised hover:text-fg"
+          aria-label={t.nav.menu}
+        >
+          <Menu class="icon-open size-5" stroke-width={1.5} />
+          <X class="icon-close size-5" stroke-width={1.5} />
+        </summary>
+        <ul class="absolute top-12 right-0 w-56 rounded-xl border border-line bg-overlay p-2 shadow-overlay">
+          {links.map((link) => (
+            <li>
+              <a href={link.href} class="block rounded-md px-3 py-2.5 text-ui text-fg-body transition-colors hover:bg-raised hover:text-fg">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   </nav>
 </header>
+
+<style>
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-menu .icon-close,
+  .mobile-menu[open] .icon-open {
+    display: none;
+  }
+  .mobile-menu[open] .icon-close {
+    display: block;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('[data-mobile-menu]').forEach((menu) => {
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.removeAttribute('open')));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.removeAttribute('open');
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.removeAttribute('open');
+    });
+  });
+</script>

@@ -21,6 +21,8 @@ const projects = defineCollection({
       highlights: z.array(z.string()).max(4).default([]), // resultados clave para la ficha
       metrics: z.array(z.object({ value: z.string(), label: z.string() })).max(3).default([]), // solo cifras validadas por Noel
       cover: image().optional(), // sin portada, la card usa una ilustración del DS
+      // qué enseña la portada: 'product' (captura del producto) o 'website' (web pública de la empresa o del cliente)
+      coverKind: z.enum(['product', 'website']).default('product'),
       gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       featured: z.boolean().default(false),
       order: z.number().default(100),

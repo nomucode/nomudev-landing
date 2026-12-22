@@ -5,9 +5,9 @@ type: erp
 summary: Designed and built from scratch a purchasing hub on Shopify and Supabase, with orders, invoices, incidents and metrics for 500+ hotels.
 company: ECO-ONE
 companyUrl: https://eco-one.es
-engagement: Through Infinity Apps
+engagement: Through Infinity Apps, as CTO
 year: 2026
-role: Full-stack Developer
+role: CTO · Full-stack Developer
 stack: [Next.js, Shopify API, Supabase, PostgreSQL, ERP, Dashboards]
 highlights:
   - Designed, built and launched from scratch, on my own, in 3 weeks
@@ -15,13 +15,14 @@ highlights:
   - Hotels mix ECO-ONE and external products in a single Shopify cart
   - Orders, invoices, incidents and metrics in each hotel's private area
 cover: ../../../assets/projects/eco-one-central-compras/central-compras.jpg
+coverKind: website
 metrics:
   - value: "500+"
     label: hotels use it every day
   - value: "3 weeks"
     label: from scratch to production, on my own
 featured: true
-order: 4
+order: 1
 draft: false
 links:
   live: https://onecentraldecompras.es

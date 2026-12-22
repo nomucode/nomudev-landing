@@ -14,7 +14,8 @@ highlights:
   - Designed an integrations marketplace, starting with Gmail and Google
   - Roles for artists, agencies and promoters; contracts, calendar, projects, tours, public artist profiles and booking opportunities
 cover: ../../../assets/projects/huming-erp/integrations.jpg
-featured: true
+coverKind: website
+featured: false
 order: 6
 draft: false
 ---
