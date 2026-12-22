@@ -24,7 +24,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
 <article
-  class={['bento-cell group flex flex-col', feature && 'lg:grid lg:grid-cols-12', className].filter(Boolean).join(' ')}
+  class={['bento-cell group flex flex-col hover:-translate-y-0.5', feature && 'lg:grid lg:grid-cols-12', className].filter(Boolean).join(' ')}
   style={`--cat: ${project.color}; --reveal-i: ${revealIndex}`}
   data-reveal
 >

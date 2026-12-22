@@ -21,7 +21,7 @@ const t = useTranslations(getLang(Astro.currentLocale)).websites;
 const compact = variant === 'compact';
 ---
 
-<article class={['bento-cell group flex flex-col', className].filter(Boolean).join(' ')} style={`--reveal-i: ${revealIndex}`} data-reveal>
+<article class={['bento-cell group flex flex-col hover:-translate-y-0.5', className].filter(Boolean).join(' ')} style={`--reveal-i: ${revealIndex}`} data-reveal>
   <a href={site.url} target="_blank" rel="noopener noreferrer" class="block overflow-hidden border-b border-line" tabindex="-1" aria-hidden="true">
     <Image
       src={cover}

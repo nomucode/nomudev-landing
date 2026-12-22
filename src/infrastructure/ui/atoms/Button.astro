@@ -12,7 +12,7 @@ type Props = Omit<HTMLAttributes<'a'>, 'class'> & {
 const { href, variant = 'primary', size = 'md', external = false, class: className, ...attrs } = Astro.props;
 
 const baseStyles =
-  "group/btn inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-all duration-150 ease-(--ease-out-soft) disabled:opacity-50 disabled:pointer-events-none";
+  "group/btn inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-all duration-(--duration-fast) ease-(--ease-out-soft) active:translate-y-px disabled:opacity-50 disabled:pointer-events-none";
 
 const variants = {
   primary: "bg-primary text-canvas hover:bg-primary-hover hover:shadow-glow",

@@ -23,7 +23,7 @@ const links = [
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-line/60 bg-canvas/70 backdrop-blur-xl supports-backdrop-filter:bg-canvas/60">
+<header style="view-transition-name: site-header" class="sticky top-0 z-50 border-b border-line/60 bg-canvas/70 backdrop-blur-xl supports-backdrop-filter:bg-canvas/60">
   <nav class="container-page flex h-16 items-center justify-between gap-6" aria-label={t.a11y.mainNav}>
     <a href={home} class="group flex items-center gap-2.5" aria-label={t.a11y.home}>
       <Image src={logo} alt="" width={28} height={28} densities={[1, 2]} class="size-7 object-contain transition-transform duration-300 group-hover:rotate-[-8deg]" />

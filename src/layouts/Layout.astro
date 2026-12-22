@@ -37,6 +37,10 @@ const otherLang: Lang = lang === 'en' ? 'es' : 'en';
 <html lang={meta.htmlLang}>
   <head>
     <meta charset="UTF-8" />
+    <!-- Prerenderiza la página interna sobre la que se deja el cursor (Speculation Rules, Chrome/Edge): la navegación es casi instantánea -->
+    <script type="speculationrules" is:inline>
+      { "prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "selector_matches": "[target=_blank]" } }] }, "eagerness": "moderate" }] }
+    </script>
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={monoLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
