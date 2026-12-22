@@ -22,7 +22,7 @@ metrics:
     label: empresas clientes
 featured: true
 order: 2
-draft: true
+draft: false
 ---
 
 ## Contexto
