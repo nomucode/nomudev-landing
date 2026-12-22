@@ -266,6 +266,61 @@
     opacity: 1;
     transform: none;
   }
+
+  /* Diagrama de arquitectura (ver ArchDiagram.astro): capas en secuencia, conectores que se dibujan y un paquete que recorre el flujo */
+  .diagram {
+    --diagram-step: 220ms;
+    --diagram-hop: 420ms;
+  }
+
+  .diagram-dot {
+    opacity: 0;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .js .diagram .diagram-layer {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--duration-slow) var(--ease-out-soft), transform var(--duration-slow) var(--ease-out-soft);
+    transition-delay: calc(var(--i, 0) * var(--diagram-step) + 150ms);
+  }
+
+  .js .diagram .diagram-line {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--duration-slow) var(--ease-out-soft);
+    transition-delay: calc(var(--i, 0) * var(--diagram-step) + 50ms);
+  }
+
+  .js .diagram.is-visible .diagram-layer,
+  .js .diagram.is-visible .diagram-line {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .diagram.is-visible .diagram-dot {
+    animation: diagram-packet-y var(--diagram-hop) var(--ease-in-out) both;
+    animation-delay: calc(var(--n, 1) * var(--diagram-step) + 400ms + (var(--i, 1) - 1) * var(--diagram-hop));
+  }
+
+  @media (width >= 64rem) {
+    .diagram-dot {
+      top: 50%;
+      left: 0;
+      translate: 0 -50%;
+    }
+
+    .js .diagram .diagram-line {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .js .diagram.is-visible .diagram-dot {
+      animation-name: diagram-packet-x;
+    }
+  }
 }
 
 @keyframes beam {
@@ -278,6 +333,18 @@
   50% { transform: translateY(-8px); }
 }
 
+@keyframes diagram-packet-y {
+  0% { top: 0; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes diagram-packet-x {
+  0% { left: 0; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
 @keyframes wave {
   0%, 100% { transform: scaleY(0.35); }
   50% { transform: scaleY(1); }
@@ -288,10 +355,16 @@
     scroll-behavior: auto;
   }
 
-  .js [data-reveal] {
+  .js [data-reveal],
+  .js .diagram .diagram-layer,
+  .js .diagram .diagram-line {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .diagram-dot {
+    display: none;
   }
 
   *,

@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Informes de Lighthouse CI (npx @lhci/cli autorun)
+.lighthouseci/

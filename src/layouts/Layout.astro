@@ -1,6 +1,9 @@
 ---
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
+// Subconjunto latino de las dos fuentes: se precarga para que el texto no se repinte tarde (LCP)
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import monoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import '../styles/theme.css';
 import Navbar from '../infrastructure/ui/organisms/Navbar.astro';
 import Footer from '../infrastructure/ui/organisms/Footer.astro';
@@ -34,6 +37,8 @@ const otherLang: Lang = lang === 'en' ? 'es' : 'en';
 <html lang={meta.htmlLang}>
   <head>
     <meta charset="UTF-8" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />

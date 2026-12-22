@@ -69,6 +69,9 @@ jobs:
       - name: Design system checks (tokens + contrast)
         run: npm run check
         working-directory: ${{ env.BUILD_PATH }}
+      - name: Type check (astro check)
+        run: npm run check:types
+        working-directory: ${{ env.BUILD_PATH }}
       - name: Build with Astro
         run: |
           ${{ steps.detect-package-manager.outputs.runner }} astro build \
@@ -79,6 +82,32 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ env.BUILD_PATH }}/dist
+
+  # Calidad medible: Lighthouse sobre el build (lighthouserc.json). Job aparte: un resultado con ruido
+  # en el runner no bloquea el despliegue, pero marca el push en rojo. Informes en los artefactos del run.
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build with Astro
+        run: npx --no-install astro build
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.14.0 autorun
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
 
   deploy:
     environment:

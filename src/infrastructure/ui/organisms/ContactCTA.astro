@@ -10,6 +10,13 @@ import StatusDot from '../atoms/StatusDot.astro';
 const lang = getLang(Astro.currentLocale);
 const dict = useTranslations(lang);
 const t = dict.contact;
+const a = t.availability;
+const availability = [
+  { label: a.start, value: a.startValue },
+  { label: a.mode, value: a.modeValue },
+  { label: a.relocation, value: a.relocationValue },
+  { label: a.timezone, value: a.timezoneValue },
+];
 
 const primary = 'group/btn inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-base font-medium text-canvas transition-all duration-(--duration-fast) hover:bg-primary-hover hover:shadow-glow';
 const secondary = 'inline-flex h-12 items-center justify-center gap-2 rounded-md border border-line bg-raised px-5 text-base font-medium text-fg transition-colors hover:border-line-strong hover:bg-overlay';
@@ -41,11 +48,18 @@ const secondary = 'inline-flex h-12 items-center justify-center gap-2 rounded-md
         {t.emailLabel}: <EmailLink reveal fallback={t.emailNoJs} class="font-mono text-fg-body underline-offset-4 hover:text-primary hover:underline" />
       </p>
 
-      <p class="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-fg-muted">
-        <span class="inline-flex items-center gap-2"><StatusDot /> {dict.hero.status}</span>
-        <span aria-hidden="true" class="text-fg-subtle">·</span>
-        <span>{t.location}</span>
-      </p>
+      <!-- Disponibilidad: lo que un recruiter necesita para filtrar -->
+      <dl class="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line text-left sm:grid-cols-4">
+        {availability.map((item, i) => (
+          <div class="bg-surface px-4 py-4">
+            <dt class="font-mono text-eyebrow uppercase text-fg-subtle">{item.label}</dt>
+            <dd class="mt-1.5 flex items-center gap-2 text-sm font-medium text-fg">
+              {i === 0 && <StatusDot />}
+              {item.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </div>
 </section>

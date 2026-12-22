@@ -2,7 +2,8 @@
 // Portada de un proyecto.
 // - Con imagen: la captura va dentro de una "ventana" común (barra con 3 puntos y etiqueta "Product" / "Company website"),
 //   sobre el fondo del DS en el color del tipo. Las capturas de webs llevan un velo para no romper el dark mode.
-// - Sin imagen: ilustración del DS (dot-grid, diagrama de capas y la métrica principal).
+// - Sin imagen: ilustración del DS (dot-grid y la métrica principal) con la versión mini del diagrama de arquitectura
+//   del proyecto si lo tiene (capas en columna, estática), o un hexágono genérico si no.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { Project } from '../../../domain/models';
@@ -15,14 +16,16 @@ interface Props {
   size?: 'card' | 'hero';
   fit?: 'cover' | 'contain'; // contain: imagen completa y la altura la marca la imagen (caso de estudio)
   alt?: string; // vacío por defecto: en las cards la portada es decorativa
+  priority?: boolean; // la primera portada visible (LCP): carga inmediata y prioridad alta
 }
 
-const { project, cover, class: className, size = 'card', fit = 'cover', alt = '' } = Astro.props;
+const { project, cover, class: className, size = 'card', fit = 'cover', alt = '', priority = false } = Astro.props;
 const t = useTranslations(getLang(Astro.currentLocale));
 const [metric] = project.metrics;
 const website = project.coverKind === 'website';
 const hero = size === 'hero';
 const contain = fit === 'contain';
+const layers = project.diagram?.layers ?? [];
 ---
 
 <div class={['cover relative overflow-hidden border-b border-line bg-raised', className].filter(Boolean).join(' ')} style={`--cat: ${project.color}`}>
@@ -44,7 +47,9 @@ const contain = fit === 'contain';
           <Image
             src={cover}
             alt={alt}
-            widths={[640, 1280, 1920]}
+            widths={[480, 640, 960, 1280, 1920]}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchpriority={priority ? 'high' : 'auto'}
             sizes={hero ? '(min-width: 1024px) 900px, 100vw' : '(min-width: 1024px) 600px, 100vw'}
             class={contain ? 'block h-auto w-full' : 'absolute inset-0 size-full object-cover object-top'}
           />
@@ -54,13 +59,31 @@ const contain = fit === 'contain';
     </div>
   ) : (
     <div class="absolute inset-0" aria-hidden="true">
-      <!-- Diagrama de capas: dominio en el centro, adaptadores alrededor -->
+      {layers.length > 0 ? (
+        <!-- Diagrama mini: las capas del proyecto, de arriba abajo -->
+        <ol class={`absolute top-4 right-5 bottom-4 flex flex-col items-center justify-center ${hero ? 'sm:right-10' : 'lg:right-8'}`}>
+          {layers.map((layer, i) => (
+            <>
+              {i > 0 && <li class="h-2.5 w-px bg-line-strong sm:h-3.5"></li>}
+              <li
+                class={[
+                  'rounded-sm border px-2 py-1 font-mono text-eyebrow whitespace-nowrap uppercase sm:px-2.5 sm:py-1.5',
+                  layer.core ? 'border-dashed border-(--cat)/60 bg-(--cat)/10 text-(--cat)' : 'border-line-strong bg-canvas/70 text-fg-muted',
+                ].join(' ')}
+              >
+                {layer.label}
+              </li>
+            </>
+          ))}
+        </ol>
+      ) : (
       <svg class={`absolute top-5 right-5 h-[48%] text-(--cat) ${hero ? 'sm:top-1/2 sm:right-10 sm:h-[70%] sm:-translate-y-1/2' : 'lg:top-1/2 lg:right-10 lg:h-[70%] lg:-translate-y-1/2'}`} viewBox="0 0 200 200" fill="none">
         <polygon points="100,12 176,56 176,144 100,188 24,144 24,56" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" />
         <polygon points="100,52 141,76 141,124 100,148 59,124 59,76" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" />
         <circle cx="100" cy="100" r="14" fill="currentColor" fill-opacity="0.85" />
         <path d="M100 12V52M176 56L141 76M176 144L141 124M100 188V148M24 144L59 124M24 56L59 76" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3 4" />
       </svg>
+      )}
       {metric && (
         <div class={`absolute bottom-5 left-6 sm:left-8 ${hero ? 'sm:bottom-10 sm:left-10' : ''}`}>
           <p class="font-mono text-metric font-semibold text-(--cat)">{metric.value}</p>

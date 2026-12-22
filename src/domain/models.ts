@@ -7,6 +7,24 @@ export interface ProjectMetric {
   label: string;
 }
 
+// Diagrama de arquitectura por capas (ver ArchDiagram.astro)
+export interface DiagramNode {
+  label: string;
+  sub?: string;
+  accent: boolean;
+}
+
+export interface DiagramLayer {
+  label: string;
+  core: boolean;
+  nodes: DiagramNode[];
+}
+
+export interface Diagram {
+  caption: string;
+  layers: DiagramLayer[];
+}
+
 // Proyecto ya localizado, listo para la UI (fuente: colección `projects`)
 export interface Project {
   slug: string;
@@ -23,6 +41,7 @@ export interface Project {
   highlights: string[];
   metrics: ProjectMetric[];
   coverKind: 'product' | 'website';
+  diagram?: Diagram;
   featured: boolean;
   draft: boolean;
   href: string; // ruta localizada del caso de estudio

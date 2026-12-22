@@ -16,6 +16,28 @@ highlights:
   - Built solo from scratch, with hexagonal architecture wrapping the Aire Networks SOAP API
 cover: ../../../assets/projects/comunitelia-telecom-portal/comunitelia.jpg
 coverKind: website
+diagram:
+  caption: Hexagonal architecture. The portal works with clear domain actions, and a SOAP adapter is the only part that talks to the operator, so the operator can change without touching the business logic.
+  layers:
+    - label: Clients
+      nodes:
+        - { label: 300 companies, sub: Lines grouped by CIF }
+    - label: Interface
+      nodes:
+        - { label: Next.js portal, sub: Self-service, accent: true }
+    - label: Domain
+      core: true
+      nodes:
+        - { label: Lines & add-ons }
+        - { label: Restrictions }
+        - { label: Traffic & calls }
+        - { label: Security audits }
+    - label: Adapter
+      nodes:
+        - { label: SOAP adapter, sub: Domain actions → SOAP calls }
+    - label: Operator
+      nodes:
+        - { label: Aire Networks, sub: SOAP API }
 metrics:
   - value: "5,000+"
     label: mobile lines managed

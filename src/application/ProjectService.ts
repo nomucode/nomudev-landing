@@ -43,6 +43,7 @@ const toProject = (entry: ProjectEntry): Project => {
     highlights: d.highlights,
     metrics: d.metrics,
     coverKind: d.coverKind,
+    diagram: d.diagram,
     featured: d.featured,
     draft: d.draft,
     href: localizePath(`/work/${slug}/`, d.lang),

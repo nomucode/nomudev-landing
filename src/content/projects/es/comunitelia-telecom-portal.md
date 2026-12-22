@@ -16,6 +16,28 @@ highlights:
   - Desarrollado yo solo desde cero, con arquitectura hexagonal sobre la API SOAP de Aire Networks
 cover: ../../../assets/projects/comunitelia-telecom-portal/comunitelia.jpg
 coverKind: website
+diagram:
+  caption: Arquitectura hexagonal. El portal trabaja con acciones de dominio claras y un adaptador SOAP es la única pieza que habla con el operador, así que este puede cambiar sin tocar la lógica de negocio.
+  layers:
+    - label: Clientes
+      nodes:
+        - { label: 300 empresas, sub: Líneas agrupadas por CIF }
+    - label: Interfaz
+      nodes:
+        - { label: Portal Next.js, sub: Autogestión, accent: true }
+    - label: Dominio
+      core: true
+      nodes:
+        - { label: Líneas y ampliaciones }
+        - { label: Restricciones }
+        - { label: Tráfico y llamadas }
+        - { label: Auditorías de seguridad }
+    - label: Adaptador
+      nodes:
+        - { label: Adaptador SOAP, sub: Acciones de dominio → llamadas SOAP }
+    - label: Operador
+      nodes:
+        - { label: Aire Networks, sub: API SOAP }
 metrics:
   - value: "5.000+"
     label: líneas móviles gestionadas

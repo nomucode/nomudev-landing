@@ -5,7 +5,7 @@ export const en = {
   meta: {
     homeTitle: 'Noel Muñoz — Full-stack Engineer · Cloud & Applied AI',
     homeDescription:
-      'Full-stack engineer based in Valencia, Spain. I build products end to end with Next.js, Vue, FastAPI and Spring Boot on Google Cloud, with AI where it helps. Open to full-time roles.',
+      'Full-stack engineer based in Valencia, Spain. I build products end to end with Next.js, Vue, FastAPI and Spring Boot on Google Cloud, with AI where it helps. Available now for full-time roles.',
     workTitle: 'Work — Noel Muñoz, Full-stack Engineer',
     workDescription: 'Case studies of systems I have re-architected, rebuilt and shipped: what was broken, what I did and what changed.',
     caseTitle: (title: string) => `${title} — Case study | Noel Muñoz`,
@@ -33,7 +33,7 @@ export const en = {
     jobTitle: 'Full-stack Engineer · Cloud & Applied AI',
   },
   hero: {
-    status: 'Open to full-time roles · Remote or Valencia',
+    status: 'Available now · Remote or relocation',
     intro: 'Noel Muñoz — Full-stack Engineer',
     h1Before: 'I build software ',
     h1Gradient: 'end to end',
@@ -108,8 +108,8 @@ export const en = {
     eyebrow: 'About',
     title: 'Engineer first, with a sound engineer’s standards.',
     bio: [
-      "I'm Noel, a full-stack engineer based in Valencia, Spain. I work across the whole product: interfaces in Next.js and Vue, APIs in FastAPI and Spring Boot, and the Google Cloud infrastructure underneath.",
-      'Most of my work has been with startups and the music industry, where I have migrated legacy systems, built data pipelines on Vertex AI and taken on technical leadership when a project needed it.',
+      "I'm Noel, a full-stack engineer based in Valencia, Spain. I started at Infinity Apps in 2024 building backends and API integrations, joined Huming Music in 2025 as tech lead of a four-person team, and returned to Infinity Apps in 2026 as CTO.",
+      'Along the way I have migrated legacy systems to Next.js, rebuilt cloud infrastructure on Google Cloud, wrapped a SOAP API in a hexagonal architecture and shipped AI features with Vertex AI and LangChain, for the music industry, healthcare, telecom and hospitality.',
       'I care about architecture because it is what keeps software fast to change long after launch.',
     ],
     offStage: {
@@ -120,7 +120,7 @@ export const en = {
     },
     facts: {
       basedIn: 'Based in',
-      basedInValue: 'Valencia, Spain · open to remote',
+      basedInValue: 'Valencia, Spain · open to remote or relocation',
       languages: 'Languages',
       languagesValue: 'Spanish and Valencian (native), English (B2)',
       education: 'Education',
@@ -130,13 +130,22 @@ export const en = {
   contact: {
     eyebrow: 'Contact',
     title: "Looking for a full-stack engineer? Let's talk.",
-    body: "I'm open to full-time roles, remote or in Valencia. Tell me about the team and the problem you're solving, and I'll get back to you personally.",
+    body: "I'm available for a full-time role right away: remote, hybrid or on-site, and I'm open to relocating abroad. Tell me about the team and the problem you're solving, and I'll get back to you personally.",
+    availability: {
+      start: 'Start',
+      startValue: 'Immediately',
+      mode: 'Work mode',
+      modeValue: 'Remote, hybrid or on-site',
+      relocation: 'Relocation',
+      relocationValue: 'Open to other countries',
+      timezone: 'Time zone',
+      timezoneValue: 'CET (UTC+1)',
+    },
     email: 'Email me',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     emailLabel: 'Email',
     emailNoJs: 'Enable JavaScript to see my email, or message me on LinkedIn.',
-    location: 'Valencia, Spain · CET (UTC+1)',
   },
   workPage: {
     eyebrow: 'Work',
@@ -145,6 +154,7 @@ export const en = {
     websitesCta: "See the websites I've designed and built",
   },
   caseStudy: {
+    architecture: 'Architecture',
     coverAlt: (kind: 'product' | 'website', title: string, company: string) =>
       kind === 'website' ? `Screenshot of the ${company} website` : `Screenshot of ${title}`,
     home: 'Home',
@@ -160,7 +170,7 @@ export const en = {
     next: 'Next case study',
     back: 'All projects',
     ctaTitle: 'Want this kind of work on your team?',
-    ctaBody: "I'm open to full-time roles. Tell me what you're building.",
+    ctaBody: "I'm available now for a full-time role, remote or on-site. Tell me what you're building.",
     ctaButton: 'Get in touch',
     draftNotice: 'Draft — not published yet. Visible only in development.',
   },

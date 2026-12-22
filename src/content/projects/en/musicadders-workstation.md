@@ -12,7 +12,7 @@ stack: [Next.js, React, Spotify Web API, Azure, REST APIs]
 highlights:
   - A new Next.js frontend layer, Workstation, replacing the distributor's old frontend
   - A catalogue importer that finds an artist on Spotify and brings over the whole catalogue
-  - A song registration app for releases, inside the same Workstation
+  - A guided song registration flow that takes an artist about one minute per song
   - Catalogue migrations from 3–7 days of work to about one hour
 cover: ../../../assets/projects/musicadders/landing.jpg
 coverKind: website
@@ -23,6 +23,25 @@ metrics:
     label: labels migrated
   - value: "500+"
     label: different artists imported
+diagram:
+  caption: The new Workstation in Next.js, on Azure, against Musicadders' own .NET API. The importer brings a whole catalogue over from Spotify; the registration flow takes an artist about a minute per song.
+  layers:
+    - label: Users
+      nodes:
+        - { label: Labels & artists, sub: 50+ labels · 500+ artists }
+    - label: Frontend
+      nodes:
+        - { label: Workstation, sub: Next.js on Azure, accent: true }
+    - label: Apps
+      core: true
+      nodes:
+        - { label: Catalogue importer, sub: 3–7 days → 1 h }
+        - { label: Song registration, sub: Guided · ~1 min per song }
+    - label: Integrations
+      nodes:
+        - { label: Spotify Web API, sub: Artist and catalogue lookup }
+        - { label: Third-party app, sub: Audio · ISRC · metadata }
+        - { label: Musicadders .NET API, sub: Built by another team }
 featured: true
 order: 4
 draft: false
@@ -47,10 +66,11 @@ As **frontend lead**, I built the **new Workstation in Next.js**, a frontend lay
 Inside Workstation I built two apps:
 
 - **Catalogue importer.** Search for an artist through the **Spotify API** and import the whole catalogue in one go. A third-party application downloads the audio, the ISRC codes and the rest of the data needed to register each song under the right names.
-- **Song registration.** The app to register songs and releases for distribution, in the same place.
+- **Song registration.** A guided, self-serve flow: the artist logs in, types the song title, fills in the credits step by step and uploads the audio. The song is queued, registered and released on the date the artist chooses.
 
 ## The result
 
 - Migrating a catalogue went from **3–7 days of work to about one hour**.
+- Registering a new song takes an artist **about one minute**.
 - **More than 50 labels** and **more than 500 different artists** have been migrated with the importer.
 - A modern Next.js frontend that Musicadders can keep growing on.

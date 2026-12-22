@@ -5,7 +5,7 @@ export const es: Dict = {
   meta: {
     homeTitle: 'Noel Muñoz — Ingeniero full-stack · Cloud e IA aplicada',
     homeDescription:
-      'Ingeniero full-stack en Valencia. Construyo productos de principio a fin con Next.js, Vue, FastAPI y Spring Boot sobre Google Cloud, con IA donde aporta. Abierto a puestos a tiempo completo.',
+      'Ingeniero full-stack en Valencia. Construyo productos de principio a fin con Next.js, Vue, FastAPI y Spring Boot sobre Google Cloud, con IA donde aporta. Disponible ya para puestos a tiempo completo.',
     workTitle: 'Proyectos — Noel Muñoz, ingeniero full-stack',
     workDescription: 'Casos de estudio de sistemas que he rediseñado, reconstruido y puesto en producción: qué fallaba, qué hice y qué cambió.',
     caseTitle: (title: string) => `${title} — Caso de estudio | Noel Muñoz`,
@@ -33,7 +33,7 @@ export const es: Dict = {
     jobTitle: 'Ingeniero full-stack · Cloud e IA aplicada',
   },
   hero: {
-    status: 'Abierto a puestos a tiempo completo · Remoto o Valencia',
+    status: 'Disponible ya · Remoto o traslado',
     intro: 'Noel Muñoz — Ingeniero full-stack',
     h1Before: 'Construyo software ',
     h1Gradient: 'de principio a fin',
@@ -108,8 +108,8 @@ export const es: Dict = {
     eyebrow: 'Sobre mí',
     title: 'Ingeniero ante todo, con la exigencia de un técnico de sonido.',
     bio: [
-      'Soy Noel, ingeniero full-stack en Valencia. Trabajo en todo el producto: interfaces en Next.js y Vue, APIs en FastAPI y Spring Boot, y la infraestructura en Google Cloud que hay debajo.',
-      'La mayor parte de mi trabajo ha sido con startups y en la industria musical, donde he migrado sistemas heredados, construido pipelines de datos sobre Vertex AI y asumido el liderazgo técnico cuando el proyecto lo necesitaba.',
+      'Soy Noel, ingeniero full-stack en Valencia. Empecé en Infinity Apps en 2024 desarrollando backends e integraciones con APIs, entré en Huming Music en 2025 como tech lead de un equipo de cuatro personas y volví a Infinity Apps en 2026 como CTO.',
+      'Por el camino he migrado sistemas heredados a Next.js, reconstruido infraestructura en Google Cloud, encapsulado una API SOAP con arquitectura hexagonal y llevado funciones de IA a producción con Vertex AI y LangChain, en la industria musical, la sanidad, las telecomunicaciones y la hostelería.',
       'Me importa la arquitectura porque es lo que permite que el software siga siendo fácil de cambiar mucho después del lanzamiento.',
     ],
     offStage: {
@@ -120,7 +120,7 @@ export const es: Dict = {
     },
     facts: {
       basedIn: 'Ubicación',
-      basedInValue: 'Valencia, España · abierto a remoto',
+      basedInValue: 'Valencia, España · abierto a remoto o traslado',
       languages: 'Idiomas',
       languagesValue: 'Español y valenciano (nativos), inglés (B2)',
       education: 'Formación',
@@ -130,13 +130,22 @@ export const es: Dict = {
   contact: {
     eyebrow: 'Contacto',
     title: '¿Buscas un ingeniero full-stack? Hablemos.',
-    body: 'Estoy abierto a puestos a tiempo completo, en remoto o en Valencia. Cuéntame cómo es el equipo y qué problema estáis resolviendo, y te responderé personalmente.',
+    body: 'Estoy disponible para incorporarme ya a un puesto a tiempo completo: en remoto, híbrido o presencial, y abierto a trasladarme a otro país. Cuéntame cómo es el equipo y qué problema estáis resolviendo, y te responderé personalmente.',
+    availability: {
+      start: 'Incorporación',
+      startValue: 'Inmediata',
+      mode: 'Modalidad',
+      modeValue: 'Remoto, híbrido o presencial',
+      relocation: 'Traslado',
+      relocationValue: 'Abierto a otros países',
+      timezone: 'Zona horaria',
+      timezoneValue: 'CET (UTC+1)',
+    },
     email: 'Escríbeme',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     emailLabel: 'Email',
     emailNoJs: 'Activa JavaScript para ver mi email o escríbeme por LinkedIn.',
-    location: 'Valencia, España · CET (UTC+1)',
   },
   workPage: {
     eyebrow: 'Proyectos',
@@ -145,6 +154,7 @@ export const es: Dict = {
     websitesCta: 'Ver las webs que he diseñado y desarrollado',
   },
   caseStudy: {
+    architecture: 'Arquitectura',
     coverAlt: (kind: 'product' | 'website', title: string, company: string) =>
       kind === 'website' ? `Captura de la web de ${company}` : `Captura de ${title}`,
     home: 'Inicio',
@@ -160,7 +170,7 @@ export const es: Dict = {
     next: 'Siguiente caso',
     back: 'Todos los proyectos',
     ctaTitle: '¿Quieres este tipo de trabajo en tu equipo?',
-    ctaBody: 'Estoy abierto a puestos a tiempo completo. Cuéntame qué estáis construyendo.',
+    ctaBody: 'Estoy disponible ya para un puesto a tiempo completo, en remoto o presencial. Cuéntame qué estáis construyendo.',
     ctaButton: 'Contactar',
     draftNotice: 'Borrador: aún no está publicado. Solo se ve en desarrollo.',
   },

@@ -20,6 +20,32 @@ metrics:
     label: de cero a totalmente operativa
   - value: "4"
     label: desarrolladores a mi cargo
+diagram:
+  caption: Reconstruida en Google Cloud con Terraform. La misma infraestructura como código crea desarrollo, staging y producción, cada uno con su pipeline de CI/CD.
+  layers:
+    - label: Antes
+      nodes:
+        - { label: Azure, sub: Infraestructura perdida }
+    - label: Infraestructura como código
+      core: true
+      nodes:
+        - { label: Terraform, sub: Entornos reproducibles, accent: true }
+    - label: Google Cloud
+      nodes:
+        - { label: Cloud Run }
+        - { label: GKE }
+        - { label: Compute Engine }
+        - { label: Cloud Build, sub: CI/CD }
+    - label: Entornos
+      nodes:
+        - { label: Desarrollo }
+        - { label: Staging }
+        - { label: Producción }
+    - label: Producto
+      nodes:
+        - { label: Frontend Next.js }
+        - { label: Backend FastAPI }
+        - { label: MongoDB Atlas, sub: Base de datos recuperada }
 featured: false
 order: 20
 draft: false

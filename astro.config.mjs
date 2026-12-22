@@ -35,7 +35,8 @@ export default defineConfig({
     }),
   ],
   build: {
-    inlineStylesheets: 'auto',
+    // CSS en línea (≈10 KB con gzip): evita la petición que bloquea el primer pintado
+    inlineStylesheets: 'always',
   },
   vite: {
     plugins: [tailwindcss()]

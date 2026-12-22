@@ -1,9 +1,11 @@
 ---
 // Caso de estudio: breadcrumb → título y resumen → portada → ficha y métricas → cuerpo Markdown → navegación
+import { existsSync } from 'node:fs';
 import { render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import Badge from '../atoms/Badge.astro';
 import Button from '../atoms/Button.astro';
+import ArchDiagram from '../molecules/ArchDiagram.astro';
 import ProjectCover from '../molecules/ProjectCover.astro';
 import StatBlock from '../molecules/StatBlock.astro';
 import { ProjectService, type ProjectEntry } from '../../../application/ProjectService';
@@ -31,6 +33,10 @@ const crumbs = [
 
 const jsonLd = SeoService.graph([SeoService.website(lang), SeoService.caseStudy(lang, project), SeoService.breadcrumb(crumbs)]);
 
+// Imagen OG propia del caso (npm run brand → scripts/generate-og-cases.mjs); si no existe, el Layout usa la general
+const ogPath = `/og/work/${project.slug}-${lang}.png`;
+const ogImage = existsSync(`public${ogPath}`) ? ogPath : undefined;
+
 const facts = [
   { label: t.caseStudy.role, value: project.role },
   { label: t.caseStudy.company, value: project.company, href: project.companyUrl },
@@ -44,6 +50,7 @@ const facts = [
   description={project.summary}
   alternates={{ en: `/work/${project.slug}/`, es: `/es/work/${project.slug}/` }}
   jsonLd={jsonLd}
+  ogImage={ogImage}
   noindex={project.draft}
   ogType="article"
 >
@@ -76,7 +83,8 @@ const facts = [
         <p class="mt-6 text-lead text-fg-muted">{project.summary}</p>
       </header>
 
-      <!-- Portada -->
+      <!-- Portada (sin captura pero con diagrama, el diagrama hace de portada) -->
+      {(entry.data.cover || !project.diagram) && (
       <div class="mt-12 overflow-hidden rounded-xl border border-line">
         <ProjectCover
           project={project}
@@ -87,10 +95,20 @@ const facts = [
           class={entry.data.cover ? 'border-b-0' : 'aspect-16/10 border-b-0'}
         />
       </div>
+      )}
+
+      <!-- Arquitectura en escritorio, a todo el ancho -->
+      {project.diagram && (
+        <section class="mt-12 hidden lg:block" aria-labelledby="architecture-title">
+          <h2 id="architecture-title" class="mb-4 font-mono text-eyebrow uppercase text-fg-subtle">{t.caseStudy.architecture}</h2>
+          <ArchDiagram diagram={project.diagram} />
+        </section>
+      )}
 
       <div class="mt-12 grid gap-12 lg:grid-cols-12">
         <!-- Ficha -->
-        <aside class="lg:order-last lg:col-span-4">
+        <!-- En móvil la ficha va al final: primero lo que hizo y lo que consiguió -->
+        <aside class="order-last lg:col-span-4">
           <div class="space-y-8 lg:sticky lg:top-24">
             <dl class="grid gap-5 rounded-xl border border-line bg-surface p-6">
               {facts.map((fact) => (
@@ -114,7 +132,7 @@ const facts = [
             </dl>
 
             {project.metrics.length > 0 && (
-              <div class="rounded-xl border border-line bg-surface p-6">
+              <div class="hidden rounded-xl border border-line bg-surface p-6 lg:block">
                 <p class="font-mono text-eyebrow uppercase text-fg-subtle">{t.caseStudy.results}</p>
                 <dl class="mt-5 grid gap-6">
                   {project.metrics.map((metric) => <StatBlock value={metric.value} label={metric.label} tone="category" />)}
@@ -137,6 +155,24 @@ const facts = [
                   </li>
                 ))}
               </ul>
+            </section>
+          )}
+
+          <!-- Métricas en móvil (en escritorio van en la columna lateral) -->
+          {project.metrics.length > 0 && (
+            <section class="mb-12 rounded-xl border border-line bg-surface p-6 lg:hidden" aria-label={t.caseStudy.results}>
+              <p class="font-mono text-eyebrow uppercase text-fg-subtle">{t.caseStudy.results}</p>
+              <dl class="mt-5 grid gap-6 sm:grid-cols-3">
+                {project.metrics.map((metric) => <StatBlock value={metric.value} label={metric.label} tone="category" />)}
+              </dl>
+            </section>
+          )}
+
+          <!-- Arquitectura en móvil (en escritorio va a todo el ancho, bajo la portada) -->
+          {project.diagram && (
+            <section class="mb-12 lg:hidden" aria-labelledby="architecture-title-sm">
+              <h2 id="architecture-title-sm" class="mb-4 font-mono text-eyebrow uppercase text-fg-subtle">{t.caseStudy.architecture}</h2>
+              <ArchDiagram diagram={project.diagram} />
             </section>
           )}
 
@@ -212,13 +248,16 @@ const facts = [
     font-weight: 600;
   }
 
+  /* Subrayado siempre visible: el enlace no puede distinguirse solo por el color (WCAG 1.4.1) */
   .case-body :global(a) {
     color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
     text-underline-offset: 4px;
   }
 
   .case-body :global(a:hover) {
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
 
   .case-body :global(code) {

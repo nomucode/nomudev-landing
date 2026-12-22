@@ -46,12 +46,13 @@ const facts = [
       <BentoCell class="p-6 sm:p-8 lg:col-span-3" style="--reveal-i: 2">
         <dl class="relative grid gap-6 sm:grid-cols-3">
           {facts.map(({ icon: Icon, label, value }) => (
-            <div class="flex gap-3">
-              <Icon class="mt-0.5 size-5 shrink-0 text-primary" stroke-width={1.5} aria-hidden="true" />
-              <div>
-                <dt class="font-mono text-eyebrow uppercase text-fg-subtle">{label}</dt>
-                <dd class="mt-1 text-fg-body">{value}</dd>
-              </div>
+            <!-- El icono va dentro del <dt>: un <dl> solo admite grupos dt/dd -->
+            <div class="relative pl-8">
+              <dt class="font-mono text-eyebrow uppercase text-fg-subtle">
+                <Icon class="absolute top-0.5 left-0 size-5 text-primary" stroke-width={1.5} aria-hidden="true" />
+                {label}
+              </dt>
+              <dd class="mt-1 text-fg-body">{value}</dd>
             </div>
           ))}
         </dl>

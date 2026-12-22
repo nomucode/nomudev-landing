@@ -16,6 +16,30 @@ highlights:
 metrics:
   - value: "+500%"
     label: de eficiencia en el ciclo de anotación y revisión
+diagram:
+  caption: De la anotación al dato validado. Los médicos trabajan en la plataforma, el backend automatiza el flujo y los pipelines entregan los golden datasets al equipo de IA.
+  layers:
+    - label: Usuarios
+      nodes:
+        - { label: Médicos, sub: Acceso y tareas propias }
+        - { label: Anotadores }
+    - label: Interfaz
+      nodes:
+        - { label: Plataforma Vue.js, sub: Tareas · Revisión · Stages, accent: true }
+    - label: Backend · FastAPI
+      core: true
+      nodes:
+        - { label: Asignación automática }
+        - { label: Exportaciones automáticas }
+        - { label: Previsión de carga }
+        - { label: Compensación de anotadores }
+    - label: IA
+      nodes:
+        - { label: Modelos de IA propios, sub: LangChain }
+    - label: Entrega
+      nodes:
+        - { label: Pipelines de golden datasets }
+        - { label: Equipo de IA, sub: Entrena algoritmos completos }
 featured: true
 order: 3
 draft: false

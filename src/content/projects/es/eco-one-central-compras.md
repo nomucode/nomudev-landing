@@ -21,6 +21,26 @@ metrics:
     label: hoteles la usan a diario
   - value: "3 semanas"
     label: de cero a producción, yo solo
+diagram:
+  caption: Shopify se encarga del catálogo, el carrito y el pago. Una aplicación Next.js con Supabase añade la lógica de ERP que Shopify no tiene y un área privada para cada hotel.
+  layers:
+    - label: Clientes
+      nodes:
+        - { label: 500+ hoteles, sub: Un área privada cada uno }
+    - label: Aplicación
+      nodes:
+        - { label: Next.js, sub: Central de compras + área privada, accent: true }
+    - label: Lógica de ERP
+      core: true
+      nodes:
+        - { label: Carrito mixto, sub: Productos ECO-ONE + externos }
+        - { label: Pedidos y facturas }
+        - { label: Métricas de compra }
+        - { label: Incidencias }
+    - label: Comercio y datos
+      nodes:
+        - { label: API de Shopify, sub: Catálogo · Carrito · Pago }
+        - { label: Supabase, sub: PostgreSQL }
 featured: true
 order: 1
 draft: false

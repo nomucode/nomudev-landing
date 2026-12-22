@@ -1,0 +1,57 @@
+---
+// Diagrama de arquitectura por capas. HTML + CSS (no imagen): se lee en móvil y escala con el texto.
+// Escritorio: capas de izquierda a derecha. Móvil: de arriba abajo.
+// Al entrar en pantalla ([data-reveal] del Layout) las capas aparecen en secuencia, los conectores se dibujan
+// y un "paquete" recorre el flujo una vez. Sin JS o con reduced-motion se ve completo y estático (theme.css).
+import type { Diagram } from '../../../domain/models';
+
+interface Props {
+  diagram: Diagram;
+  class?: string;
+}
+
+const { diagram, class: className } = Astro.props;
+const n = diagram.layers.length;
+---
+
+<figure class={['diagram rounded-xl border border-line bg-surface p-5 sm:p-6', className].filter(Boolean).join(' ')} style={`--n: ${n}`} data-reveal>
+  <ol class="flex flex-col lg:flex-row lg:items-stretch" aria-label={diagram.caption}>
+    {diagram.layers.map((layer, i) => (
+      <>
+        {i > 0 && (
+          <li class="flex h-6 flex-col lg:h-auto lg:w-5 lg:shrink-0 lg:py-2.5" style={`--i: ${i}`} role="presentation" aria-hidden="true">
+            <!-- En escritorio, el hueco de la etiqueta de capa: así el conector queda a la altura de los nodos -->
+            <span class="invisible hidden font-mono text-eyebrow lg:block">·</span>
+            <span class="relative flex flex-1 items-center justify-center lg:mt-2.5">
+              <span class="diagram-line block h-full w-px bg-line-strong lg:h-px lg:w-full"></span>
+              <span class="diagram-dot absolute size-1.5 rounded-full bg-(--cat)"></span>
+            </span>
+          </li>
+        )}
+        <li
+          class={[
+            'diagram-layer min-w-0 rounded-lg border p-3 lg:flex lg:flex-1 lg:flex-col lg:p-2.5',
+            layer.core ? 'border-dashed border-(--cat)/50 bg-(--cat)/5' : 'border-transparent',
+          ].join(' ')}
+          style={`--i: ${i}`}
+        >
+          <p class={['font-mono text-eyebrow uppercase', layer.core ? 'text-(--cat)' : 'text-fg-subtle'].join(' ')}>{layer.label}</p>
+          <ul class="mt-2.5 flex flex-wrap gap-2 lg:flex-1 lg:flex-col lg:flex-nowrap lg:justify-center">
+            {layer.nodes.map((node) => (
+              <li
+                class={[
+                  'rounded-md border px-3 py-2 lg:w-full lg:px-2.5',
+                  node.accent ? 'border-(--cat)/50 bg-(--cat)/10' : 'border-line bg-raised',
+                ].join(' ')}
+              >
+                <span class="block text-sm font-medium text-fg">{node.label}</span>
+                {node.sub && <span class="mt-0.5 block text-xs text-fg-muted">{node.sub}</span>}
+              </li>
+            ))}
+          </ul>
+        </li>
+      </>
+    ))}
+  </ol>
+  <figcaption class="mt-5 border-t border-line pt-4 text-sm text-fg-muted">{diagram.caption}</figcaption>
+</figure>

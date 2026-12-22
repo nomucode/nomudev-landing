@@ -45,7 +45,7 @@ const links = [
         hreflang={otherLang}
         lang={otherLang}
         class="rounded-md px-2.5 py-2 font-mono text-xs font-medium text-fg-muted uppercase transition-colors hover:bg-raised hover:text-fg"
-        aria-label={t.a11y.langSwitch}
+        aria-label={`${otherLang.toUpperCase()} · ${t.a11y.langSwitch}`}
       >
         {otherLang}
       </a>

@@ -11,7 +11,7 @@ role: Functional & Technical Consultant · Project Manager
 stack: [Odoo 19, Odoo 20, Python, Odoo.sh, Community & Enterprise, Custom modules, Connectors]
 highlights:
   - Odoo implementations for more than 10 companies, some with 500 employees
-  - Oscar Mobility, a large Dutch vehicle rental company, among them
+  - Implemented and maintained Odoo at Oscar Mobility, a large Dutch vehicle rental company
   - Functional and technical consultant and project manager, leading a team of 3
   - Custom modules and standard connectors on Community, Enterprise, Odoo.sh and on-premise
 cover: ../../../assets/projects/odoo-partner-implementations/oscar.jpg
@@ -34,7 +34,7 @@ links:
 
 In 2026, at Infinity Apps, I worked as an **Odoo partner**: companies came to us to run their business on Odoo, and we took them from the first meeting to go-live.
 
-Among them was [Oscar Mobility](https://oscar.nl/en), a large **vehicle rental company in the Netherlands**, alongside **more than 10 companies**, some of them with **around 500 employees**.
+Among them was [Oscar Mobility](https://oscar.nl/en), a large **vehicle rental company in the Netherlands**, where I **implemented Odoo and then kept maintaining it**, alongside **more than 10 companies**, some of them with **around 500 employees**.
 
 ## The challenge
 
@@ -51,5 +51,6 @@ I covered the three roles a project like this needs, leading a **team of three**
 ## The result
 
 - **More than 10 companies** running on Odoo, the largest with **500 employees**.
+- At Oscar Mobility, Odoo implemented and then maintained after go-live.
 - One way of working that scales from small companies to a large rental group like Oscar Mobility.
 - Implementations on every Odoo setup: Community, Enterprise, Odoo.sh and on-premise.

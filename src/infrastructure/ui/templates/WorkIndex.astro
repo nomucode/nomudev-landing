@@ -30,7 +30,7 @@ const jsonLd = SeoService.graph([
       {entries.length > 0 ? (
         <div class="grid gap-4 md:grid-cols-2">
           {entries.map((entry, i) => (
-            <ProjectCard project={ProjectService.toProject(entry)} cover={entry.data.cover} headingLevel={2} revealIndex={i % 2} />
+            <ProjectCard project={ProjectService.toProject(entry)} cover={entry.data.cover} headingLevel={2} revealIndex={i % 2} priority={i === 0} />
           ))}
         </div>
       ) : (

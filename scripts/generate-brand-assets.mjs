@@ -9,12 +9,12 @@ const C = { canvas: '#09090b', fg: '#fafafa', muted: '#a1a1aa', subtle: '#8a8a93
 
 const og = {
   en: {
-    eyebrow: 'NOEL MUÑOZ · OPEN TO FULL-TIME ROLES',
+    eyebrow: 'NOEL MUÑOZ · AVAILABLE NOW',
     title: ['Full-stack Engineer', 'Cloud & Applied AI'],
     sub: 'Next.js · Vue · FastAPI · Spring Boot · Google Cloud',
   },
   es: {
-    eyebrow: 'NOEL MUÑOZ · ABIERTO A NUEVOS PUESTOS',
+    eyebrow: 'NOEL MUÑOZ · DISPONIBLE YA',
     title: ['Ingeniero full-stack', 'Cloud e IA aplicada'],
     sub: 'Next.js · Vue · FastAPI · Spring Boot · Google Cloud',
   },

@@ -23,6 +23,22 @@ const projects = defineCollection({
       cover: image().optional(), // sin portada, la card usa una ilustración del DS
       // qué enseña la portada: 'product' (captura del producto) o 'website' (web pública de la empresa o del cliente)
       coverKind: z.enum(['product', 'website']).default('product'),
+      // diagrama de arquitectura por capas (ArchDiagram): de izquierda a derecha en escritorio, de arriba abajo en móvil
+      diagram: z
+        .object({
+          caption: z.string(),
+          layers: z
+            .array(
+              z.object({
+                label: z.string(),
+                core: z.boolean().default(false), // capa central del dominio: borde discontinuo en el color del tipo
+                nodes: z.array(z.object({ label: z.string(), sub: z.string().optional(), accent: z.boolean().default(false) })).min(1).max(4),
+              })
+            )
+            .min(2)
+            .max(6),
+        })
+        .optional(),
       gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       featured: z.boolean().default(false),
       order: z.number().default(100),

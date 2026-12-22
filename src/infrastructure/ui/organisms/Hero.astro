@@ -63,17 +63,20 @@ const iconLink = 'inline-flex size-11 items-center justify-center rounded-md bor
   {proof.length > 0 && (
     <div class="container-page hero-in mt-16 sm:mt-20" style="--i: 4">
       <p class="font-mono text-eyebrow uppercase text-fg-subtle">{t.proofLabel}</p>
-      <dl class={`mt-4 grid gap-px overflow-hidden rounded-lg border border-line bg-line ${proof.length === 3 ? 'sm:grid-cols-3' : proof.length === 2 ? 'sm:grid-cols-2' : ''}`}>
+      <!-- Lista de enlaces (no <dl>: cada cifra lleva al caso de estudio) -->
+      <ul class={`mt-4 grid gap-px overflow-hidden rounded-lg border border-line bg-line ${proof.length === 3 ? 'sm:grid-cols-3' : proof.length === 2 ? 'sm:grid-cols-2' : ''}`}>
         {proof.map((item) => (
-          <a href={item.href} class="group flex flex-col-reverse justify-end bg-canvas p-5 transition-colors hover:bg-surface sm:p-6">
-            <dt class="mt-2 text-sm text-fg-muted">
-              {item.label}
-              <span class="block font-mono text-xs text-fg-subtle transition-colors group-hover:text-primary">{item.project} →</span>
-            </dt>
-            <dd class="font-mono text-metric font-semibold text-fg">{item.value}</dd>
-          </a>
+          <li class="flex">
+            <a href={item.href} class="group flex flex-1 flex-col bg-canvas p-5 transition-colors hover:bg-surface sm:p-6">
+              <span class="font-mono text-metric font-semibold text-fg">{item.value}</span>
+              <span class="mt-2 text-sm text-fg-muted">
+                {item.label}
+                <span class="block font-mono text-xs text-fg-subtle transition-colors group-hover:text-primary">{item.project} →</span>
+              </span>
+            </a>
+          </li>
         ))}
-      </dl>
+      </ul>
       <p class="mt-6 font-mono text-xs text-fg-subtle">
         <span class="uppercase">{t.workedWith}:</span>
         <span class="text-fg-muted">{WORKED_WITH.join(' · ')}</span>

@@ -19,6 +19,7 @@ La remodelación a portfolio de empleo está **implementada** (I1–I9): inglés
 - **Stack:** Astro 5 (salida estática) + Tailwind CSS v4 (plugin de Vite, sin `tailwind.config.js`). Fuentes Inter y JetBrains Mono en versión variable (`@fontsource-variable/*`). Iconos con `lucide-astro`. No hay React ni islas: el JS de cliente son cuatro scripts pequeños incrustados (entradas `[data-reveal]`, spotlight de `BentoCell`, `EmailLink` y el cierre del menú móvil de la `Navbar`, que es un `<details>` y funciona sin JS).
 - **Despliegue:** cada push a `master` se publica en GitHub Pages ([.github/workflows/astro.yml](.github/workflows/astro.yml), Node 20). El dominio está en [public/CNAME](public/CNAME) y existe [public/.nojekyll](public/.nojekyll). **No borres ninguno de los dos.** GitHub Pages no admite redirecciones de servidor: se usan los `redirects` de Astro, que generan páginas meta-refresh.
 - **Arquitectura:** capas `src/domain` (tipos) → `src/application` (datos/servicios) → `src/infrastructure/ui` (atoms / molecules / organisms / templates) → `src/pages`. Respeta esta separación.
+- **Rendimiento:** CSS en línea (`inlineStylesheets: 'always'`), precarga del subconjunto latino de Inter y JetBrains Mono en el Layout y `priority` en la primera portada de `/work/` (LCP).
 - **Layout:** [src/layouts/Layout.astro](src/layouts/Layout.astro) incluye la Navbar, el Footer, el skip-link, la textura de grano, el JSON-LD y el IntersectionObserver de las entradas. Las páginas solo aportan su `<main>`.
 
 ### Idiomas (i18n)
@@ -33,11 +34,11 @@ La remodelación a portfolio de empleo está **implementada** (I1–I9): inglés
 - Clases semánticas: fondos `bg-canvas` / `bg-surface` / `bg-raised` / `bg-overlay`; texto `text-fg` / `text-fg-body` / `text-fg-muted` / `text-fg-subtle`; bordes `border-line` / `border-line-strong`; acción y estado `primary` / `primary-hover` / `success` / `danger`; categorías `cat-landing` / `cat-webapp` / `cat-desktop` / `cat-erp`, que se reutilizan como color del **tipo de proyecto**.
 - Tipografía: `text-display`, `text-h2`, `text-title`, `text-h3`, `text-lead`, `text-ui`, `text-eyebrow`, `text-metric`. Movimiento: `--duration-fast|base|slow` y `--ease-out-soft|in-out`.
 - Utilidades: `.container-page`, `.section-y`, `.bg-dots`, `.text-gradient`, `.bento-cell`, `.grid-guides`, `.beam`, `.wave-bar`, `.float-y` y la animación de entrada `[data-reveal]` (solo con la clase `.js` en `<html>`). Todo respeta reduced-motion mediante la regla global de `theme.css`.
-- **Gobernanza:** `npm run check` ejecuta `lint:tokens` (falla con hex, rgb/hsl, paleta de Tailwind o valores arbitrarios de color/tamaño fuera de `theme.css`; una excepción justificada lleva `tokens-ignore` en la línea) y `check:contrast` (todos los pares texto/fondo deben cumplir AA). CI lo ejecuta antes del build. La lista `LEGACY_FILES` de [scripts/check-tokens.mjs](scripts/check-tokens.mjs) solo puede encogerse.
+- **Gobernanza:** `npm run check` ejecuta `lint:tokens` (falla con hex, rgb/hsl, paleta de Tailwind o valores arbitrarios de color/tamaño fuera de `theme.css`; una excepción justificada lleva `tokens-ignore` en la línea) y `check:contrast` (todos los pares texto/fondo deben cumplir AA). CI lo ejecuta antes del build, junto con `npm run check:types`. Un job aparte del workflow pasa **Lighthouse CI** ([lighthouserc.json](lighthouserc.json): home EN/ES, `/work/` y un caso; rendimiento ≥ 0,9 por el ruido del runner, el resto ≥ 0,95; en local todo da ≥ 95 y accesibilidad 100). No bloquea el despliegue, pero marca el push en rojo. La lista `LEGACY_FILES` de [scripts/check-tokens.mjs](scripts/check-tokens.mjs) solo puede encogerse.
 
 ### Componentes reutilizables existentes
 - **Átomos:** `Button` (`primary | secondary | ghost`, `href`, `external`), `Badge` (`tone`), `Eyebrow` (`index`), `StatusDot`, `EmailLink` (email protegido; `reveal` muestra la dirección).
-- **Moléculas:** `BentoCell` (contenedor con spotlight), `SectionHeader` (eyebrow + H2/H1 + lead), `StatBlock` (métrica), `ProjectCard`, `ProjectCover` (portada o ilustración del DS en el color del tipo), `SiteCard`, `ProfileCard`, `SectionDivider`.
+- **Moléculas:** `BentoCell` (contenedor con spotlight), `SectionHeader` (eyebrow + H2/H1 + lead), `StatBlock` (métrica), `ProjectCard`, `ProjectCover` (portada, o sin ella la versión mini del diagrama del proyecto en el color del tipo), `ArchDiagram` (diagrama de arquitectura por capas, animado al entrar en pantalla), `SiteCard`, `ProfileCard`, `SectionDivider`.
 - **Plantillas:** `HomePage`, `WorkIndex`, `CaseStudy`, `PrivacyPage`.
 - **Logo:** el diseño es el de `public/images/3d/nomudevLogoVector.svg` (archivo maestro, **no se referencia**). La web usa [src/assets/brand/nomudev-mark.png](src/assets/brand/nomudev-mark.png) a través de `<Image>`.
 - **Sin foto** (decisión de Noel). No se añade ninguna imagen personal.
@@ -45,7 +46,7 @@ La remodelación a portfolio de empleo está **implementada** (I1–I9): inglés
 ### SEO
 - [Layout.astro](src/layouts/Layout.astro) exige `title`, `description` y `alternates` (ruta en cada idioma) y genera la canónica, el hreflang (`en`, `es-ES`, `x-default`→en) y Open Graph/Twitter.
 - Los datos estructurales salen de [SeoService.ts](src/application/SeoService.ts) en un único `@graph`: la home lleva `WebSite` + `ProfilePage` con `mainEntity: Person` (`jobTitle`, `sameAs` LinkedIn + GitHub, `knowsAbout`, `alumniOf`); cada proyecto, `CreativeWork` + `BreadcrumbList`.
-- También forman parte: `@astrojs/sitemap` (excluye `/privacy/`), [public/robots.txt](public/robots.txt) (crawlers de IA permitidos), [public/llms.txt](public/llms.txt) (resumen del perfil para LLMs: **actualizarlo si cambian el perfil, los proyectos o las rutas**), las imágenes OG por idioma y los favicons, que se regeneran con `npm run brand` ([scripts/generate-brand-assets.mjs](scripts/generate-brand-assets.mjs)).
+- También forman parte: `@astrojs/sitemap` (excluye `/privacy/`), [public/robots.txt](public/robots.txt) (crawlers de IA permitidos), [public/llms.txt](public/llms.txt) (resumen del perfil para LLMs: **actualizarlo si cambian el perfil, los proyectos o las rutas**), las imágenes OG por idioma y por caso de estudio (`public/og/work/`, [scripts/generate-og-cases.mjs](scripts/generate-og-cases.mjs); `CaseStudy` la usa si existe) y los favicons, que se regeneran con `npm run brand` ([scripts/generate-brand-assets.mjs](scripts/generate-brand-assets.mjs)). **Al añadir o cambiar un proyecto, ejecuta `npm run brand`.**
 - **URLs antiguas redirigidas** (`redirects` en [astro.config.mjs](astro.config.mjs)): `/en/` → `/`; servicios en español (`/desarrollo-web-valencia/`, `/desarrollo-aplicaciones-web-valencia/`, `/aplicaciones-escritorio-a-medida/`, `/erp-a-medida-valencia/`) → `/es/`; servicios en inglés (`/en/web-development-valencia/`, `/en/web-app-development/`, `/en/desktop-app-development/`, `/en/custom-erp-development/`) → `/`. Si en el futuro cambia una ruta indexada, también se añade una redirección.
 
 ### Comandos
@@ -53,9 +54,11 @@ La remodelación a portfolio de empleo está **implementada** (I1–I9): inglés
 npm install        # CI usa npm ci
 npm run dev        # localhost:4321
 npm run check      # tokens + contraste AA
+npm run check:types # astro check (TypeScript); @astrojs/language-server fijado a 2.16.16 en `overrides` (la 2.17 falla con astro2tsx)
 npm run build      # build estático a ./dist; es la validación obligatoria antes de cada commit
 npm run preview
-npm run brand      # regenera OG y favicons
+npm run brand      # regenera OG general, OG de cada caso (public/og/work/<slug>-<lang>.png) y favicons
+npx --yes @lhci/cli@0.14.0 autorun  # Lighthouse sobre dist (lighthouserc.json), tras npm run build
 ```
 No hay tests. Un cambio se da por válido cuando `npm run check` y `npm run build` terminan sin errores y la página se revisa visualmente en móvil (375px) y en escritorio (1440px), en los dos idiomas. Las capturas con Chrome sin interfaz tienen un ancho mínimo de 500px: para revisar móvil, carga la página dentro de un `<iframe>` de 375px.
 
@@ -88,7 +91,7 @@ Todo dato biográfico del sitio sale de esta tabla. Si no aparece aquí, no se p
 | Stack del CV | React, Next.js, Spring Boot, Python, MongoDB, Git, Docker (+ GCP, Vertex AI, CI/CD) |
 | Software creativo | Photoshop, Premiere, Ableton Live |
 | Contacto público | LinkedIn `https://www.linkedin.com/in/nomudev/` · GitHub `https://github.com/nomucode` · Email personal de Gmail (**nunca en texto plano en el repo**: el repo es público; está codificado en `ProfileService.CONTACT.emailEncoded`, ver "Email" en la sección 3.2). No se publican ni teléfono ni CV descargable (decisión de Noel). |
-| Disponibilidad | `[[PENDIENTE: fecha de incorporación, remoto/híbrido/presencial, si contempla reubicarse]]` |
+| Disponibilidad | Incorporación inmediata; cualquier modalidad (remoto, híbrido o presencial); abierto a trasladarse a otro país (Noel, 22 dic 2026). |
 | Foto | `src/assets/images/noel-munoz.jpg` (627×627). `[[PENDIENTE: versión de mayor resolución]]` |
 
 **Experiencia**
@@ -107,9 +110,7 @@ Todo dato biográfico del sitio sale de esta tabla. Si no aparece aquí, no se p
 
 "Dante Certified" queda descartado (decisión de Noel): no se publica.
 
-**Datos que se publican hoy sin validar** (resolver antes del lanzamiento):
-- Métricas de proyectos `-50%` de código, `<50ms` de sincronización y `3x` de eficiencia: `[[PENDIENTE: validar]]`.
-- Match-Booker (Huming, 2025) y Musicadders (vía Huming, 2025): confirmados por Noel, ver tabla de la sección 2.2.
+**Datos validados:** todos los proyectos publicados y sus cifras están validados por Noel (22 dic 2026), incluido el −50 % de código del ERP de Huming. Las cifras antiguas `<50ms` y `3x` no se usan en ningún sitio.
 
 ### 1.1 Posicionamiento
 
@@ -176,24 +177,26 @@ src/
 ```
 
 ### 2.2 Modelo de proyecto ([src/content.config.ts](src/content.config.ts))
-Un archivo **Markdown** (`.md`, sin dependencia de MDX) por proyecto e idioma en `src/content/projects/{en,es}/<slug>.md`, con las imágenes en `src/assets/projects/<slug>/`. El esquema Zod está en `content.config.ts` y es la fuente de verdad. Campos: `title`, `slug` (igual en los dos idiomas), `lang`, `type`, `summary` (≤140), `company`, `companyUrl?`, `engagement?` (p. ej. "External consultant via Infinity Apps"), `year`, `role`, `stack[]`, `highlights[]` (≤4, resultados clave para la ficha), `metrics[]` (≤3, **solo cifras validadas**), `cover?` (sin portada, la card usa una ilustración del DS), `coverKind` (`product` si la captura es del producto, `website` si es la web pública de la empresa o del cliente; la portada se pinta dentro de una ventana común con la etiqueta "Product" / "Company website" y, en el caso de estudio, completa y con `alt`), `gallery[]`, `featured`, `order`, `draft` (por defecto `true`: **un proyecto no se publica hasta que Noel lo valida**) y `links { live?, repo? }`.
+Un archivo **Markdown** (`.md`, sin dependencia de MDX) por proyecto e idioma en `src/content/projects/{en,es}/<slug>.md`, con las imágenes en `src/assets/projects/<slug>/`. El esquema Zod está en `content.config.ts` y es la fuente de verdad. Campos: `title`, `slug` (igual en los dos idiomas), `lang`, `type`, `summary` (≤140), `company`, `companyUrl?`, `engagement?` (p. ej. "External consultant via Infinity Apps"), `year`, `role`, `stack[]`, `highlights[]` (≤4, resultados clave para la ficha), `metrics[]` (≤3, **solo cifras validadas**), `cover?` (sin portada, la card usa una ilustración del DS), `coverKind` (`product` si la captura es del producto, `website` si es la web pública de la empresa o del cliente; la portada se pinta dentro de una ventana común con la etiqueta "Product" / "Company website" y, en el caso de estudio, completa y con `alt`), `diagram?` (diagrama de arquitectura por capas: `caption` + `layers[]` con `label`, `core` y `nodes[]` de `label`, `sub?` y `accent`; **solo con datos ya publicados en el caso**), `gallery[]`, `featured`, `order`, `draft` (por defecto `true`: **un proyecto no se publica hasta que Noel lo valida**) y `links { live?, repo? }`.
 
 El cuerpo sigue esta plantilla: **Context → The challenge → The approach** (arquitectura, con diagrama si aplica) **→ The result** (en español: Contexto → El reto → Cómo lo abordé → El resultado).
 
 **Proyectos recopilados**
 
-| Slug | Empresa | Estado | Pendiente |
+| Slug | Empresa | Estado | Notas |
 |---|---|---|---|
-| `etech-yachting-ams` | E-Tech Yachting (vía Infinity Apps), 2024 | **Publicado** (22 dic 2026), datos validados | Visto bueno del texto (portada: captura de BLUEWAVE) |
-| `ticketing-platform-recovery` | **Confidencial** (ticketera de Valencia, vía Huming Music), 2025 | **Publicado** (22 dic 2026), datos validados | Visto bueno del texto |
-| `huming-match-booker` | Huming Music, 2025 | **Publicado** (22 dic 2026), datos validados | Visto bueno del texto |
-| `huming-erp` | Huming Music, 2025 | **Publicado** (22 dic 2026), datos validados (Tech Lead de 4, Next.js + Spring Boot/Vertex AI, GCP prod/pre/test; Martina no es suya; portada genérica de huming.pro) | Si la -50 % de código es real; visto bueno del texto |
-| `huming-artists-marketplace` | Huming Music, 2025 (artists.huming.pro) | **Publicado** (22 dic 2026), datos validados (Tech Lead de 4; Laravel → Next.js, Firebase → MongoDB, SendGrid, GCP; +30 %/+40 % bolos; 24 artistas contados en la web el 22-12-2026) | Visto bueno del texto ("top 50 startups españolas más innovadoras 2026", revista Emprendedores, confirmado por Noel) |
-| `musicadders-workstation` | Musicadders (vía Huming Music), 2025 | **Publicado** (22 dic 2026), datos validados (Frontend Lead + infra frontend en Azure; Next.js; backend .NET de otro equipo; 3–7 días → 1 h; 50+ sellos, 500+ artistas) | Detalle del registrador de canciones; visto bueno del texto |
-| `eco-one-central-compras` | ECO-ONE (vía Infinity Apps), 2026 | **Publicado** (22 dic 2026), datos validados (solo, de cero a producción; Shopify API + Supabase; 500+ hoteles; enlazado desde la web ECO-ONE) | Framework del frontend; qué significa "1 mes" (¿duración?); visto bueno del texto |
-| `medical-ai-annotation-platform` | **Confidencial** (empresa de IA del sector salud, vía Infinity Apps como CTO), 2026 | **Publicado** (22 dic 2026), datos validados (+500 % eficiencia del ciclo; pipelines de golden datasets; **nunca mencionar "slides" ni "parches"**) | Visto bueno del texto |
-| `odoo-partner-implementations` | Oscar Mobility + 10+ empresas (partner Odoo vía Infinity Apps), 2026 | **Publicado** (22 dic 2026), datos validados (consultor funcional/técnico y jefe de proyecto, equipo de 3; 10+ empresas, hasta 500 empleados; Odoo 19/20, Community/Enterprise, Odoo.sh/on-premise) | Qué se hizo en Oscar (módulos, integraciones). Oscar se puede nombrar (cliente de Infinity Apps); portada: captura de oscar.nl |
-| `comunitelia-telecom-portal` | Comunitelia (vía Infinity Apps como CTO), 2026 | **Publicado** (22 dic 2026), datos validados (solo, desde cero; Next.js + arquitectura hexagonal sobre la API SOAP de Aire Networks; 5.000+ líneas, 300 empresas; el "Acceso área clientes" de su web **no** es este portal, sin enlace live) | Visto bueno del texto |
+| `etech-yachting-ams` | E-Tech Yachting (vía Infinity Apps), 2024 | **Publicado** (22 dic 2026), datos validados | Validado para producción (portada: captura de BLUEWAVE) |
+| `ticketing-platform-recovery` | **Confidencial** (ticketera de Valencia, vía Huming Music), 2025 | **Publicado** (22 dic 2026), datos validados | Validado para producción |
+| `huming-match-booker` | Huming Music, 2025 | **Publicado** (22 dic 2026), datos validados | Validado para producción |
+| `huming-erp` | Huming Music, 2025 | **Publicado** (22 dic 2026), datos validados (Tech Lead de 4, Next.js + Spring Boot/Vertex AI, GCP prod/pre/test; Martina no es suya; portada genérica de huming.pro) | Validado para producción (−50 % de código confirmado por Noel) |
+| `huming-artists-marketplace` | Huming Music, 2025 (artists.huming.pro) | **Publicado** (22 dic 2026), datos validados (Tech Lead de 4; Laravel → Next.js, Firebase → MongoDB, SendGrid, GCP; +30 %/+40 % bolos; 24 artistas contados en la web el 22-12-2026) | Validado para producción ("top 50 startups españolas más innovadoras 2026", revista Emprendedores, confirmado por Noel) |
+| `musicadders-workstation` | Musicadders (vía Huming Music), 2025 | **Publicado** (22 dic 2026), datos validados (Frontend Lead + infra frontend en Azure; Next.js; backend .NET de otro equipo; 3–7 días → 1 h; 50+ sellos, 500+ artistas) | Validado para producción (registrador de canciones: flujo guiado, 1 min por canción, encola, registra y distribuye en la fecha elegida) |
+| `eco-one-central-compras` | ECO-ONE (vía Infinity Apps), 2026 | **Publicado** (22 dic 2026), datos validados (solo, de cero a producción; Shopify API + Supabase; 500+ hoteles; enlazado desde la web ECO-ONE) | Validado para producción (Next.js; 3 semanas de cero a producción) |
+| `medical-ai-annotation-platform` | **Confidencial** (empresa de IA del sector salud, vía Infinity Apps como CTO), 2026 | **Publicado** (22 dic 2026), datos validados (+500 % eficiencia del ciclo; pipelines de golden datasets; **nunca mencionar "slides" ni "parches"**) | Validado para producción |
+| `odoo-partner-implementations` | Oscar Mobility + 10+ empresas (partner Odoo vía Infinity Apps), 2026 | **Publicado** (22 dic 2026), datos validados (consultor funcional/técnico y jefe de proyecto, equipo de 3; 10+ empresas, hasta 500 empleados; Odoo 19/20, Community/Enterprise, Odoo.sh/on-premise) | Validado para producción. En Oscar: implantación y mantenimiento de Odoo (Noel, 22 dic 2026). Oscar se puede nombrar (cliente de Infinity Apps); portada: captura de oscar.nl |
+| `comunitelia-telecom-portal` | Comunitelia (vía Infinity Apps como CTO), 2026 | **Publicado** (22 dic 2026), datos validados (solo, desde cero; Next.js + arquitectura hexagonal sobre la API SOAP de Aire Networks; 5.000+ líneas, 300 empresas; el "Acceso área clientes" de su web **no** es este portal, sin enlace live) | Validado para producción |
+
+**Diagramas** (`diagram`): Comunitelia, plataforma de entradas, IA médica, ECO-ONE, Musicadders y ERP de Huming (22 dic 2026, pendientes del visto bueno de Noel). Sin diagrama: Match Booker, marketplace de artistas, Odoo y E-Tech.
 
 **Destacados:** decisión de Noel (22 dic 2026): la home muestra 5 (`featured: true`), el primero en formato grande: ECO-ONE, Comunitelia, IA médica, Musicadders y Match Booker. El resto queda en `/work/`. Las 3 cifras del Hero se eligen a mano en `ProfileService.HERO_METRICS` (`ProjectService.getHeroMetrics`).
 
@@ -233,14 +236,14 @@ La prueba (los proyectos) va antes que la biografía. No hay sección de experie
 | **Skills** `#skills` | `// 02 — SKILLS`. Primero una fila "Core stack" (`ProfileService.CORE_SKILLS`, en color primario) y después el stack agrupado: Frontend · Backend · Cloud & DevOps · Data & AI · Architecture & practices. Sin barras ni porcentajes de nivel. |
 | **Websites** `#websites` | `// 03 — WEBSITES`. "Websites I've designed and built". Rejilla compacta (`SiteCard variant="compact"`, 2 columnas en móvil y 4 en escritorio) de la colección `sites` ([src/content/sites.json](src/content/sites.json)): miniatura 16:10, tipo, nombre, `Visit ↗` y, si existe, `Case study →`. El resumen y el stack solo salen en la variante `default`. Sin páginas de detalle. |
 | **About** `#about` | `// 04 — ABOUT`. Bio corta en primera persona (3–4 frases), una caja con el lado humano (técnico de sonido: "things have to work on the night"), idiomas y formación (DAM). |
-| **Contact** `#contact` | `// 05 — CONTACT`. "Looking for a full-stack engineer? Let's talk." Email (botón principal), LinkedIn y GitHub. Disponibilidad: incorporación, modalidad y zona horaria (CET). |
+| **Contact** `#contact` | `// 05 — CONTACT`. "Looking for a full-stack engineer? Let's talk." Email (botón principal), LinkedIn y GitHub. Debajo, rejilla de disponibilidad (`contact.availability`): incorporación inmediata, modalidad, traslado y zona horaria (CET). |
 
 **Email protegido contra spam.** La dirección **nunca aparece en texto plano**, ni en el HTML generado (ni en `mailto:`, ni en el JSON-LD, ni en `llms.txt`) ni en el código del repo, que es público. Se guarda codificada (base64 de la dirección invertida) en `ProfileService.CONTACT.emailEncoded`, y el átomo `EmailLink` reconstruye el `mailto:` en el cliente al hacer clic o al enfocar el enlace. La dirección visible se inserta con JS; sin JS se muestra la versión con `[at]` y `[dot]`. Se aplica igual en Contact, Footer y privacidad.
 
 **Navbar:** logo · `Work · Skills · Websites · About` (en móvil, dentro de un menú `<details>`) · selector EN/ES · CTA `Contact`. **Hero:** línea de credibilidad (`hero.credibility`: CTO en Infinity Apps · antes en Huming Music) y fila "Worked with" (`ProfileService.WORKED_WITH`, sin clientes confidenciales); la tarjeta `ProfileCard` solo se ve en escritorio. **Cards:** muestran el rol. **Footer:** logo, titular, LinkedIn, GitHub, email, Privacy, selector de idioma y `© {year}`.
 
 ### 3.3 Caso de estudio (`/work/<slug>/`)
-Breadcrumb → título + resumen → portada → ficha (rol, año, empresa, stack, enlaces live/repo) → cuerpo Markdown (context, challenge, approach, result) + `highlights` → métricas (`StatBlock`) → galería → navegación al proyecto siguiente y vuelta a `/work/`.
+Breadcrumb → título + resumen → portada (se omite si no hay captura pero sí diagrama) → arquitectura (`ArchDiagram`, si el proyecto tiene `diagram`) → `highlights` → métricas (`StatBlock`) → cuerpo Markdown (context, challenge, approach, result) → ficha (rol, año, empresa, stack) → navegación al proyecto siguiente y CTA de contacto. En escritorio el diagrama va a todo el ancho bajo la portada, y la ficha y las métricas en una columna lateral fija. En móvil el orden es portada → `highlights` → métricas → diagrama → cuerpo → ficha (las métricas y el diagrama se pintan dos veces, una por breakpoint).
 
 ### 3.4 Qué se elimina de la versión de servicios
 Páginas de servicio y su plantilla (`ServicePage`, `ServiceIllustration`, `services.{es,en}.ts`), `Services`, `ProductBento`, `CategoryNav`, `CategorySection`, `Faq`/`FaqList` y su JSON-LD, `AVAILABILITY` (plazas, trimestre, tiempo de respuesta), los pasos Mensaje → Diagnóstico → Propuesta, la geo-meta de Valencia y el JSON-LD `ProfessionalService`/`Service`/`FAQPage`.
@@ -263,6 +266,5 @@ Cada iteración se cierra con `npm run check` y `npm run build` sin errores, rev
 - [ ] **Contenido.** A medida que Noel aporte cada proyecto (reto, solución, rol, stack, resultados, capturas, enlaces), se crea su `.md` en los dos idiomas como borrador y se marca en la tabla de la sección 2.2.
 
 ### Backlog (después del lanzamiento)
-- Lighthouse CI en el workflow (umbral ≥ 95) y `astro check`.
 - Blog técnico (`/notes`) con artículos sobre DDD, migraciones de legado, GCP e IA aplicada.
 - Recomendaciones de LinkedIn como testimonios.

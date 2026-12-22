@@ -15,6 +15,31 @@ highlights:
   - Roles para artistas, agencias y promotores; contratos, agenda, proyectos, giras, perfil público del artista y oportunidades de contratación
 cover: ../../../assets/projects/huming-erp/integrations.jpg
 coverKind: website
+metrics:
+  - value: "-50%"
+    label: de código tras la migración a Next.js
+diagram:
+  caption: Casi todo el producto vive en Next.js; servicios en Spring Boot se encargan de tareas concretas, como las consultas con IA en Vertex AI. Corre en Google Cloud con test, preproducción y producción, y CI/CD entre ellos.
+  layers:
+    - label: Usuarios
+      nodes:
+        - { label: Artistas }
+        - { label: Agencias }
+        - { label: Promotores }
+    - label: Plataforma
+      core: true
+      nodes:
+        - { label: ERP en Next.js, sub: Contratos · Agenda · Proyectos · Giras, accent: true }
+        - { label: Marketplace de integraciones, sub: Google · Gmail }
+    - label: Servicios
+      nodes:
+        - { label: Spring Boot, sub: Consultas con IA }
+        - { label: Vertex AI }
+    - label: Google Cloud
+      nodes:
+        - { label: Test }
+        - { label: Preproducción }
+        - { label: Producción, sub: CI/CD entre entornos }
 featured: false
 order: 6
 draft: false
@@ -44,6 +69,6 @@ Entré como **tech lead** de un equipo de cuatro personas: tres desarrolladores 
 ## El resultado
 
 - Una agenda de contactos se convirtió en la base de un ERP completo para la industria musical.
-- Un código moderno en Next.js al que se le pueden añadir módulos sin empezar de cero.
+- **La mitad de código** tras la migración, en una base moderna en Next.js a la que se le pueden añadir módulos sin empezar de cero.
 - Despliegues seguros: cada cambio pasa por test y preproducción en Google Cloud antes de llegar a producción.
 - Correo, contratos, conciertos y giras en un solo sitio, para cada perfil de la industria.

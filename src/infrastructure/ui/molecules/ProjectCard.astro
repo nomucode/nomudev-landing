@@ -13,10 +13,11 @@ interface Props {
   headingLevel?: 2 | 3;
   revealIndex?: number;
   variant?: 'default' | 'feature';
+  priority?: boolean; // portada del primer proyecto de la página (LCP)
   class?: string;
 }
 
-const { project, cover, headingLevel = 3, revealIndex = 0, variant = 'default', class: className } = Astro.props;
+const { project, cover, headingLevel = 3, revealIndex = 0, variant = 'default', priority = false, class: className } = Astro.props;
 const feature = variant === 'feature';
 const t = useTranslations(getLang(Astro.currentLocale));
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
@@ -34,6 +35,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
     project={project}
     cover={cover}
     size={feature ? 'hero' : 'card'}
+    priority={priority}
     class={feature ? 'aspect-16/10 lg:col-span-7 lg:aspect-auto lg:min-h-96 lg:border-r lg:border-b-0' : 'aspect-16/10'}
   />
 

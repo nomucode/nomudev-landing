@@ -21,6 +21,26 @@ metrics:
     label: hotels use it every day
   - value: "3 weeks"
     label: from scratch to production, on my own
+diagram:
+  caption: Shopify handles the catalogue, cart and checkout. A Next.js app with Supabase adds the ERP logic Shopify does not have, and a private area for each hotel.
+  layers:
+    - label: Clients
+      nodes:
+        - { label: 500+ hotels, sub: A private area each }
+    - label: App
+      nodes:
+        - { label: Next.js, sub: Purchasing hub + private area, accent: true }
+    - label: ERP logic
+      core: true
+      nodes:
+        - { label: Mixed cart, sub: ECO-ONE + external products }
+        - { label: Orders & invoices }
+        - { label: Purchase metrics }
+        - { label: Incidents }
+    - label: Commerce & data
+      nodes:
+        - { label: Shopify API, sub: Catalogue · Cart · Checkout }
+        - { label: Supabase, sub: PostgreSQL }
 featured: true
 order: 1
 draft: false

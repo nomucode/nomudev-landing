@@ -16,6 +16,30 @@ highlights:
 metrics:
   - value: "+500%"
     label: efficiency in the annotation and review cycle
+diagram:
+  caption: From annotation to validated data. Doctors work in the platform, the backend automates the workflow, and pipelines deliver golden datasets to the AI team.
+  layers:
+    - label: Users
+      nodes:
+        - { label: Doctors, sub: Own access and tasks }
+        - { label: Annotators }
+    - label: Interface
+      nodes:
+        - { label: Vue.js platform, sub: Tasks · Review · Stages, accent: true }
+    - label: Backend · FastAPI
+      core: true
+      nodes:
+        - { label: Automatic assignment }
+        - { label: Automatic exports }
+        - { label: Workload forecasting }
+        - { label: Annotator compensation }
+    - label: AI
+      nodes:
+        - { label: In-house AI models, sub: LangChain }
+    - label: Delivery
+      nodes:
+        - { label: Golden dataset pipelines }
+        - { label: AI team, sub: Trains complete algorithms }
 featured: true
 order: 3
 draft: false
